@@ -1,10 +1,10 @@
-# Learn on the Job (Latviešu)
+# Learn on the Job
 
 [![skills.sh](https://img.shields.io/badge/skills.sh-alexio777%2Flearn--on--the--job-0a0a0a?logo=vercel&logoColor=white)](https://skills.sh/alexio777/learn-on-the-job)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-brightgreen)](https://agentskills.io)
 
-**Languages:**
+**Valodas:**
 [English](../../README.md) ·
 [中文](README.zh.md) ·
 [日本語](README.ja.md) ·
@@ -33,24 +33,31 @@
 **Latviešu** ·
 [Lietuvių](README.lt.md) ·
 [Gaeilge](README.ga.md) ·
-[Malti](README.mt.md)
+[Malti](README.mt.md) ·
+[visi tulkojumi](README.md)
 
 ---
 
-Pārvērš **projekta atmiņu** kūrētās auto-load prasmēs — un novērš pūšanu.
+Aģentu prasmes, kas pārvērš **projekta atmiņu** kurētās, automātiski ielādējamās prasmēs — un neļauj tām pūt.
 
-Lielākā daļa atmiņas sistēmu tikai **uzkrāj**. Šī pakotne aizver cilpu ar divām prasmēm:
+Lielākā daļa atmiņas sistēmu tikai **uzkrāj**. Tās atceras visu: strupceļus, pagaidu haku, novecojušus secinājumus. Šī pakotne aizver cilpu ar divām savstarpēji papildinošām prasmēm:
 
-| Skill | Role |
-|-------|------|
-| **[distill-skill](../../skills/distill-skill/SKILL.md)** | Memory → verified `SKILL.md` + provenance ledger |
-| **[skill-audit](../../skills/skill-audit/SKILL.md)** | Drift / overlap / bloat → **KEEP · REFRESH · MERGE · PRUNE** |
+| Prasme | Loma |
+|--------|------|
+| **[distill-skill](../../skills/distill-skill/SKILL.md)** | Atmiņa → verificēts `SKILL.md` + izcelsmes grāmata |
+| **[skill-audit](../../skills/skill-audit/SKILL.md)** | Driftēšana / pārklāšanās / uzpūšanās → **KEEP · REFRESH · MERGE · PRUNE** |
 
-Any [Agent Skills](https://agentskills.io) host. Install with [`npx skills`](https://github.com/vercel-labs/skills). Discover on [skills.sh](https://skills.sh).
+Darbojas ar jebkuru [Agent Skills](https://agentskills.io)–saderīgu resursdatoru: Claude Code, Codex, Cursor, Kimi Code, Grok Build, OpenCode, Copilot un līdzīgiem. Instalē vienreiz ar [`npx skills`](https://github.com/vercel-labs/skills); atklāj vietnē [skills.sh](https://skills.sh).
 
-## Why this exists
+## Kāpēc tas pastāv
 
-Coding agents are stronger when they reuse what they learned **in your repo**. Raw memory is a poor auto-load trigger. **Learn on the Job** crystallizes verified patterns into skills and audits them so stale maps do not poison the next task.
+Kodināšanas aģenti kļūst gudrāki, kad var atkārtoti izmantot to, ko iemācījušies **jūsu repozitorijā**. Sesijas atmiņa (mem0, claude-mem, piezīmes) ir laba uzkrāšanai — bet neapstrādāta atmiņa ir slikts automātiskās ielādes trigeris:
+
+- tā sajauc ilgstošus faktus ar vienreizēju atkļūdošanu
+- tā noveco, kad kods pārvietojas
+- tā nemāca aģentam, *kad* ielādēt zināšanas
+
+**Agent Skills** risina atklāšanu un progresīvo ielādi. **Learn on the Job** ir trūkstošais tilts: kristalizē verificētus modeļus prasmēs, tad auditē tās, lai novecojušas kartes nesaindētu nākamo uzdevumu.
 
 ```text
 session work → memory → distill → SKILL.md (+ ledger)
@@ -59,61 +66,64 @@ session work → memory → distill → SKILL.md (+ ledger)
                                          (KEEP / REFRESH / MERGE / PRUNE)
 ```
 
-## Who it is for
+## Kam tas ir paredzēts
 
-- Teams running agents daily on long-lived repos
-- Project memory without reusable skills
-- Maintainers who want skills that point at live files
-- Multi-agent layouts (`.agents/skills` / `.claude/skills`)
+- Komandas, kas **ikdienā** dzenā kodināšanas aģentus uz ilgmūžīgiem repozitorijiem
+- Ikviens, kura aģentam jau ir projekta atmiņa, bet nekad nepārvērš to atkārtoti izmantojamās prasmēs
+- Uzturētāji, kas vēlas prasmes, kuras **norāda uz dzīviem failiem**, nevis viki stila kopējumus, kas driftē
+- Cilvēki, kas piegādā prasmes daudzaģentu iestatījumiem (`.agents/skills` / `.claude/skills`)
 
-## Features
+## Iespējas
 
-- Two-skill loop (distill / audit)
-- Live-file verification
-- Provenance ledger
-- Backend-agnostic memory
-- Portable, safe by default, progressive disclosure
+- **Divu prasmju cilpa** — mācīties (`distill-skill`) un aizmirst nepareizo (`skill-audit`)
+- **Verifikācija pret dzīviem failiem** — katrs nestspējīgs apgalvojums tiek pārbaudīts pret pašreizējo koku
+- **Izcelsmes grāmata** — lēts driftēšanas signāls (`source_of_truth` + `last_verified_git`)
+- **No aizmugures neatkarīga atmiņa** — mem0, claude-mem vai parastas piezīmes; droši apstājas, ja nekas nav
+- **Pārnesama** — bez resursdatoram specifiskiem rīku ID; darbojas ar Agent Skills klientiem
+- **Pēc noklusējuma droša** — audits ir tikai pārskats, ja vien nenorādāt `--fix`; bez klusas dzēšanas
+- **Novietojuma stingra atteikšanās** — dod priekšroku kodam/konfigurācijai/testiem, nevis prasmes izgudrošanai
+- **Progresīva atklāšana** — liesi `SKILL.md` ķermeņi; detaļas `references/`
 
-## Install
+## Instalēšana
 
-### Recommended
+### Ieteicams
 
 ```bash
 npx skills add alexio777/learn-on-the-job
 ```
 
-### Specific skills only
+### Tikai noteiktas prasmes
 
 ```bash
 npx skills add alexio777/learn-on-the-job --skill distill-skill --skill skill-audit
 ```
 
-### Global
+### Globāla instalācija (visi projekti)
 
 ```bash
 npx skills add alexio777/learn-on-the-job -g
 ```
 
-### Specific agents
+### Mērķēt noteiktus aģentus
 
 ```bash
 npx skills add alexio777/learn-on-the-job -a claude-code -a codex -a cursor
 ```
 
-### List only
+### Pakotnes satura saraksts (bez instalēšanas)
 
 ```bash
 npx skills add alexio777/learn-on-the-job --list
 ```
 
-### Use without installing
+### Vienreizēja lietošana bez instalēšanas
 
 ```bash
 npx skills use alexio777/learn-on-the-job@distill-skill
 npx skills use alexio777/learn-on-the-job@skill-audit
 ```
 
-### Local clone
+### No lokāla klona
 
 ```bash
 git clone https://github.com/alexio777/learn-on-the-job.git
@@ -121,31 +131,55 @@ npx skills add ./learn-on-the-job --list
 npx skills add ./learn-on-the-job -g -y
 ```
 
-### Update
+### Vēlāka atjaunināšana
 
 ```bash
 npx skills update distill-skill skill-audit
+# or
+npx skills update
 ```
 
-## Prerequisites
+## Priekšnosacījumi
 
-| Requirement | Why |
-|-------------|-----|
-| **Git repo** | short SHAs; `git log` |
-| **Project memory** | distill input |
-| **Agent Skills host** | Claude Code, Codex, Cursor, … |
+| Prasība | Kāpēc |
+|---------|-------|
+| **Git repozitorijs** | Grāmata glabā īsos SHA; driftēšana izmanto `git log` |
+| **Projekta atmiņa** | Kaut kas, ko distill lasa (skat. zemāk) |
+| **Agent Skills resursdators** | Claude Code, Codex, Cursor, Kimi, Grok, OpenCode, … |
 
-**Memory backends:** 1) mem0 2) claude-mem 3) notes. If none, `distill-skill` stops cleanly. (Latviešu)
+### Atmiņas aizmugures (pirmā pieejamā uzvar)
 
-## Quickstart
+1. **mem0** (vai līdzīgs projekta atmiņas MCP/API) — filtrē uz šo repozitoriju
+2. **claude-mem** / lokāla novērojumu krātuve
+3. **Failu sistēmas piezīmes** — `MEMORY.md`, `docs/memory/`, sesiju stenogrammas, uz kurām norādāt
 
-1. Work a few sessions with memory on.
-2. **distill-skill**: “Distill a skill for how we deploy.”
-3. Review `.agents/skills/<name>/SKILL.md` and commit.
-4. **skill-audit**: “Audit repo skills for rot.”
-5. `skill-audit --fix` · 6. `distill-skill <name>`
+Ja nekas nedod projekta mēroga atmiņas, `distill-skill` **tīri apstājas** un ziņo, ko meklēja. Tas nekad neizgudro atmiņas.
 
-## How the loop works
+## Ātrais sākums
+
+1. Strādājiet repozitorijā dažas sesijas ar ieslēgtu atmiņu (vai ielīmējiet sesijas piezīmes).
+2. Lūdziet aģentu palaist **distill-skill**:
+
+   > Destilē prasmi par to, kā mēs izvietojam šo lietotni.
+
+   Vai partijas režīms (bez tēmas):
+
+   > Palaid distill-skill partijas režīmā katram blīvam atmiņas klasterim.
+
+3. Pārskatiet ierosināto `.agents/skills/<name>/SKILL.md` un grāmatas ierakstu. Veiciet commit, kad esat apmierināts.
+4. Pēc turpmāka darba palaidiet **skill-audit**:
+
+   > Auditē mūsu repo prasmes attiecībā uz pūšanu.
+
+5. Tikai mehāniskam lintam:
+
+   > skill-audit --fix
+
+6. Satura atsvaidzināšanai palaidiet izdrukātās turpmākās darbības:
+
+   > distill-skill deploy-wrangler
+
+## Kā darbojas cilpa
 
 ```text
   session work
@@ -163,53 +197,73 @@ npx skills update distill-skill skill-audit
                     REFRESH ──► distill-skill again
 ```
 
-### Hard rules
+### Stingrie noteikumi (abas prasmes)
 
-1. Memory is raw; skills are curated.
-2. Verify against live files.
-3. Audit detects; distill re-verifies.
-4. Prefer code/config/tests first.
-5. No silent commits.
+1. **Atmiņa ir neapstrādāta; prasmes ir kurētas.** Nekad neizmetiet atmiņu burtiski.
+2. **Verificējiet pret dzīviem failiem.** Neverificēti apgalvojumi kļūst par atrunām, nevis apgalvojumiem.
+3. **Audits atklāj; distill verificē no jauna.** Audits klusi nepārraksta prasmju ķermeņus.
+4. **Novietojuma stingra atteikšanās.** Dodiet priekšroku kodam/konfigurācijai/testiem, nevis prasmes izgudrošanai.
+5. **Cilvēka pārskata vārti.** Nedariet klusu commit destilētām prasmēm.
 
-## Skill reference
+## Prasmju atsauce
 
 ### distill-skill
 
-**When: crystallize memory into auto-loading skills.**
+**Kad lietot:** kristalizēt atmiņu automātiski ielādējamās prasmēs; learn-on-the-job gājiens; pārvērst atkārtotus modeļus `SKILL.md`.
 
-| Mode | Input | Behavior |
-|------|-------|----------|
-| Single | topic / name | one skill |
-| Batch | empty topic | every dense cluster (>5 → plan first) |
+| Režīms | Ievade | Uzvedība |
+|--------|--------|----------|
+| Viena | Tēma vai prasmes nosaukums | Destilē vienu prasmi |
+| Partija | Tukša tēma | Katrs blīvs klasteris (limits: vispirms plānojiet, ja >5 prasmes) |
 
-**Pipeline:** memory → cluster → dedup → verify → write → ledger → gate → report.
+**Caurule:** atrast atmiņu → klasterizēt → deduplicēt/marķēt (NEW/UPDATE/SKIP/PRUNE) → izvilkt un atzīmēt → verificēt dzīvi → rakstīt → grāmata → keep-iff-improves vārti → pārskats.
 
-Writes `.agents/skills/` (or `.claude/skills/`). **One tree per repo.**
+**Etiķetes:**
 
-[SKILL.md](../../skills/distill-skill/SKILL.md).
+| Etiķete | Darbība |
+|---------|---------|
+| NEW | Izveidot `SKILL.md` |
+| UPDATE | Kompakta pārrakstīšana (nekad nepievienot / nekad „Recent updates“) |
+| SKIP | Atstāt neskartu |
+| PRUNE | Ierosināt dzēšanu (bez klusa `rm`) |
+
+**Raksta:**
+
+```text
+.agents/skills/<name>/SKILL.md          # preferred cross-agent default
+.agents/distill-skill-ledger.json
+```
+
+Ja repo jau izmanto `.claude/skills/`, tiek izmantots tas koks + atbilstošais grāmatas ceļš. **Viens koks uz repozitoriju — bez dubultrakstīšanas.**
+
+Detaļas: [skills/distill-skill/SKILL.md](../../skills/distill-skill/SKILL.md) un tā `references/`.
 
 ### skill-audit
 
-**When: audit rot KEEP/REFRESH/MERGE/PRUNE.**
+**Kad lietot:** auditēt / atsvaidzināt / apgriezt prasmes; pārbaudīt pūšanu; klasificēt KEEP/REFRESH/MERGE/PRUNE.
 
-| Flag | Meaning |
-|------|---------|
-| `--report-only` | never write (default multi) |
-| `--fix` | mechanical lint + confirmed PRUNEs only |
-| `--changed-since <ref>` | only skills whose sources changed since `<ref>` |
+| Karogs | Nozīme |
+|--------|--------|
+| `--report-only` | Nekad neraksta (noklusējums vairāku prasmju palaišanai) |
+| `--fix` | Tikai mehānisks lints + apraksta sašaurināšana + apstiprinātie PRUNE |
+| `--changed-since <ref>` | Tikai prasmes, kuru avoti mainījušies kopš `<ref>` |
 
-| Label | Meaning | Next |
-|-------|---------|------|
-| KEEP | sources clean | — |
-| REFRESH | drift / stale | `distill-skill <name>` |
-| MERGE | overlap | user picks owner |
-| PRUNE | subject gone | confirm delete + ledger |
+**Galvenās etiķetes:**
 
-[SKILL.md](../../skills/skill-audit/SKILL.md).
+| Etiķete | Nozīme | Satura pārrakstīšana |
+|---------|--------|----------------------|
+| KEEP | Avoti tīri, trigeris skaidrs | — |
+| REFRESH | Driftēšana vai novecojuši apgalvojumi | Palaist `distill-skill <name>` |
+| MERGE | Pārklāšanās uz tiem pašiem avotiem | Lietotājs izvēlas īpašnieku |
+| PRUNE | Temats pazudis | Apstiprināt dzēšanu + grāmatas noņemšanu |
 
-## Provenance ledger
+**Blakus karogi** (nekad neaizstāj galveno etiķeti): `prime?`, `untested-gate?`, izvēles lietojuma karogi `never-loaded` / `hot-but-flagged`.
 
-Sidecar (not under `skills/`):
+Detaļas: [skills/skill-audit/SKILL.md](../../skills/skill-audit/SKILL.md).
+
+## Izcelsmes grāmata (provenance ledger)
+
+Blakus fails (nekad zem `skills/`, lai neielādētos automātiski):
 
 ```json
 {
@@ -221,80 +275,128 @@ Sidecar (not under `skills/`):
 }
 ```
 
-Fields: `source_of_truth`, `last_verified_git`, `source_memory_ids`, optional `behavior_tested`.
+| Lauks | Mērķis |
+|-------|--------|
+| `source_of_truth` | Dzīvie faili, kurus prasme kartē — lēts driftēšanas signāls |
+| `last_verified_git` | Īss SHA, kad apgalvojumi pēdējo reizi apstiprināti |
+| `source_memory_ids` | Izcelsme atpakaļ uz atmiņu |
+| `behavior_tested` | Izvēles RED/GREEN iznākums disciplīnas prasmēm |
 
-[schema](../../skills/distill-skill/references/ledger-schema.md) · [example](../../examples/sample-ledger.json)
+Pilna shēma: [skills/distill-skill/references/ledger-schema.md](../../skills/distill-skill/references/ledger-schema.md).  
+Piemērs: [examples/sample-ledger.json](../../examples/sample-ledger.json).
 
-## What a good distilled skill looks like
+## Kā izskatās laba destilēta prasme
 
-- description = precise trigger
-- body = map + steps + gotchas
-- target 40–90 lines
+- **Description** = precīzs automātiskās ielādes trigeris (uzdevumi, faili, darbības vārdi) — nevis darbplūsmas izmetums
+- **Ķermenis** = karte + soļi + slazdi; dodiet priekšroku saitēm uz dzīviem failiem, nevis kopētam saturam
+- **Rindu budžets** = mērķis 40–90 rindas; brīdinājums virs 120; sadalīt pie ~160
+- **Karte pret disciplīnu** = faktu kartēm nepieciešama dzīva verifikācija; vārtu noteikumi var izmantot izvēles RED/GREEN
 
-[template](../../skills/distill-skill/assets/skill-template.md)
+Veidne: [skills/distill-skill/assets/skill-template.md](../../skills/distill-skill/assets/skill-template.md).  
+Paraugs: [examples/sample-skill/SKILL.md](../../examples/sample-skill/SKILL.md).
 
-## Package layout
+## Pakotnes izkārtojums
 
 ```text
 skills/
-  distill-skill/   SKILL.md + assets/ + references/
-  skill-audit/     SKILL.md + references/
+  distill-skill/
+    SKILL.md
+    assets/skill-template.md
+    references/
+      memory-backends.md
+      skill-shape.md
+      ledger-schema.md
+      behavioral-gate.md
+  skill-audit/
+    SKILL.md
+    references/
+      labels.md
+      report-format.md
 examples/
-docs/i18n/         README.<lang>.md
+  sample-ledger.json
+  sample-skill/SKILL.md
+docs/i18n/
+  README.<lang>.md          # translations of this document
 ```
 
-## Host compatibility
+## Resursdatora saderība
 
-| Host examples | Typical path |
-|---------------|--------------|
+| Resursdatora piemēri | Tipiskais projekta prasmju ceļš |
+|----------------------|--------------------------------|
 | Amp, Cursor, Codex, Gemini CLI, Kimi, Cline, … | `.agents/skills/` |
 | Claude Code | `.claude/skills/` |
-| Global | `~/.agents/skills/`, `~/.claude/skills/` |
+| Globālās lietotāja prasmes | `~/.agents/skills/`, `~/.claude/skills/`, … |
 
-## Safety and privacy
+`npx skills add` instalē atlasītajos aģentos. Distill **raksta** projekta lokālās prasmes, lai tās varētu commitēt un dalīties ar komandu.
 
-- Non-destructive by default
-- Never edits global skills
-- No deletes without confirmation
-- No silent commits
-- No secrets in skills
+## Drošība un privātums
 
-## FAQ
+- **Pēc noklusējuma nesagraujos** — skill-audit ir tikai pārskats, ja vien nenorādāt `--fix`
+- **Nekad nerediģē lietotāja globālās prasmes** — tikai ziņo par pārklāšanos
+- **Nekad nedzēš prasmju direktorijus bez apstiprinājuma**
+- **Bez klusiem commit** — cilvēka pārskata vārti uz distill izvadi
+- **Atmiņa paliek jūsu** — šī pakotne piegādā tikai instrukcijas; tā nezvana mājās
+- **Uzvedības RED/GREEN** ir izvēles, ja resursdatoram nav apakšaģentu (atzīmēts `untested-gate?`)
 
-**mem0 required?** No.
+Nelieciet noslēpumus destilētās prasmēs. Dodiet priekšroku norādēm uz vides mainīgo *nosaukumiem*, nevis vērtībām.
 
-**Overwrite skills?** Only chosen UPDATEs.
+## Bieži uzdotie jautājumi
 
-**Where to put skills?** Prefer `.agents/skills/`.
+**Vai man vajag mem0?**  
+Nē. Darbojas jebkura atmiņas virsma, ieskaitot piezīmes, ko ielīmējat. Bez atmiņas avota distill apstājas ar skaidru ziņojumu.
 
-**Why is stale worse?** Auto-load injects a wrong map.
+**Vai tas pārrakstīs manas esošās prasmes?**  
+Tikai prasmes, ko destillēšanas laikā izvēlaties UPDATE. Audits nekad nepārraksta ķermeņus; REFRESH vienmēr ved atpakaļ uz distill.
 
-**Only one skill?** Yes, weaker loop.
+**Kur prasmes jāievieto?**  
+Dodiet priekšroku `.agents/skills/` daudzaģentu repozitorijiem. Palieciet konsekventi ar koku, ko jūsu komanda jau izmanto.
 
-**Official affiliation?** No.
+**Kāpēc novecojusi prasme ir sliktāka par nevienu?**  
+Automātiskā ielāde ievada nepareizu karti aģenta kontekstā atbilstošos uzdevumos. skill-audit pastāv, lai to noķertu.
 
-## Development
+**Vai varu izmantot tikai vienu no divām prasmēm?**  
+Jā, bet cilpa ir vājāka. Distill bez audita uzkrāj pūšanu; audits bez distill nav ko kvalitatīvi uzturēt.
+
+**Vai tas ir saistīts ar Anthropic / Vercel / OpenAI?**  
+Nē. Tas seko atvērtajam [Agent Skills](https://agentskills.io) formātam un instalējas caur kopienas `npx skills` CLI.
+
+## Izstrāde
 
 ```bash
 git clone https://github.com/alexio777/learn-on-the-job.git
 cd learn-on-the-job
+
+# Discover skills in this package
 npx skills add ./ --list
+
+# Local smoke install
 npx skills add ./ --skill distill-skill --skill skill-audit -g -y
+
+# CI-style frontmatter checks run on push (see .github/workflows/)
 ```
 
-### Guidelines
+Līdzstrādnieku piezīmes: [AGENTS.md](../../AGENTS.md). Izmaiņu žurnāls: [CHANGELOG.md](../../CHANGELOG.md).
 
-1. Lean SKILL.md 2. description=triggers only 3. portable 4. name=directory 5. version/CHANGELOG 6. demos in examples/
+### Rediģēšanas vadlīnijas
 
-English (`README.md`) is the source of truth for translations.
+1. Turiet katru `skills/*/SKILL.md` liesu; dziļumu lieciet `references/`.
+2. Apraksti ir **tikai trigeri** — frontmatterā nav darbplūsmas izmetumu.
+3. Palieciet pārnesami: bez resursdatora rīku ID, bez absolūtiem mājas ceļiem.
+4. `name` frontmatterā jāsakrīt ar vecākkataloga nosaukumu.
+5. Palieliniet `metadata.version` un `CHANGELOG.md` pie lietotājam redzamām izmaiņām.
+6. Demonstrācijas dzīvo zem `examples/`, nekad zem `skills/` (citādi tās tiek instalētas).
 
-## License
+### Tulkojumu atjaunināšana
+
+Angļu valoda (`README.md`) ir patiesības avots. Tulkojumi dzīvo `docs/i18n/README.<lang>.md`. Kad maināt lietotājam redzamo dokumentāciju, vispirms atjauniniet angļu, tad atsvaidziniet tulkojumus.
+
+## Licence
 
 [MIT](../../LICENSE) © [alexio777](https://github.com/alexio777)
 
-## Related
+## Saistīts
 
-- [Agent Skills](https://agentskills.io)
-- [skills.sh](https://skills.sh)
+- [Agent Skills specifikācija](https://agentskills.io)
+- [skills.sh](https://skills.sh) — atklājiet un instalējiet prasmes
 - [npx skills CLI](https://github.com/vercel-labs/skills)
-- [GitHub](https://github.com/alexio777/learn-on-the-job)
+- [Šī pakotne GitHub](https://github.com/alexio777/learn-on-the-job)

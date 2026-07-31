@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-brightgreen)](https://agentskills.io)
 
-**Languages:**
+**Idiomas:**
 [English](../../README.md) ·
 [中文](README.zh.md) ·
 [日本語](README.ja.md) ·
@@ -33,24 +33,31 @@
 [Latviešu](README.lv.md) ·
 [Lietuvių](README.lt.md) ·
 [Gaeilge](README.ga.md) ·
-[Malti](README.mt.md)
+[Malti](README.mt.md) ·
+[todas las traducciones](README.md)
 
 ---
 
-Convierte la **memoria del proyecto** en skills curadas de carga automática — y evita que se pudran.
+Habilidades de agente que convierten la **memoria del proyecto en habilidades curadas de carga automática** — y evitan que esas habilidades se pudran.
 
-La mayoría de sistemas de memoria solo **acumulan**. Este paquete cierra el bucle con dos skills:
+La mayoría de los sistemas de memoria solo **acumulan**. Recuerdan todo: callejones sin salida, parches temporales, conclusiones obsoletas. Este paquete cierra el ciclo con dos habilidades complementarias:
 
-| Skill | Rol |
-|-------|------|
+| Habilidad | Rol |
+|-----------|-----|
 | **[distill-skill](../../skills/distill-skill/SKILL.md)** | Memoria → `SKILL.md` verificado + libro de procedencia |
-| **[skill-audit](../../skills/skill-audit/SKILL.md)** | Deriva / solapamiento / bloat → **KEEP · REFRESH · MERGE · PRUNE** |
+| **[skill-audit](../../skills/skill-audit/SKILL.md)** | Deriva / solapamiento / hinchazón → **KEEP · REFRESH · MERGE · PRUNE** |
 
-Cualquier host [Agent Skills](https://agentskills.io). Instala con [`npx skills`](https://github.com/vercel-labs/skills). Descubre en [skills.sh](https://skills.sh).
+Funciona con cualquier host compatible con [Agent Skills](https://agentskills.io): Claude Code, Codex, Cursor, Kimi Code, Grok Build, OpenCode, Copilot y similares. Instálalo una vez con [`npx skills`](https://github.com/vercel-labs/skills); descúbrelo en [skills.sh](https://skills.sh).
 
 ## Por qué existe
 
-Los agentes de código son más fuertes cuando reutilizan lo aprendido **en tu repo**. La memoria cruda es un mal disparador de auto-carga. **Learn on the Job** cristaliza patrones verificados y los audita.
+Los agentes de código son más fuertes cuando reutilizan lo que aprendieron **en tu repositorio**. La memoria de sesión (mem0, claude-mem, notas) es buena para acumular — pero la memoria cruda es un mal disparador de carga automática:
+
+- Mezcla hechos duraderos con depuración puntual
+- Se queda obsoleta cuando el código se mueve
+- No enseña al agente *cuándo* cargar el conocimiento
+
+**Agent Skills** resuelve el descubrimiento y la carga progresiva. **Learn on the Job** es el puente que faltaba: cristalizar patrones verificados en habilidades y auditarlas para que mapas caducados no envenenen la siguiente tarea.
 
 ```text
 session work → memory → distill → SKILL.md (+ ledger)
@@ -61,18 +68,21 @@ session work → memory → distill → SKILL.md (+ ledger)
 
 ## Para quién
 
-- Equipos con agentes diarios en repos longevos
-- Memoria de proyecto sin skills reutilizables
-- Skills que apuntan a archivos vivos
-- Setups multi-agente
+- Equipos que ejecutan agentes de código **a diario** en repositorios de larga vida
+- Quien ya tiene memoria de proyecto pero nunca la convierte en habilidades reutilizables
+- Mantenedores que quieren habilidades que **apunten a archivos vivos**, no copias estilo wiki que se desvían
+- Quien publica habilidades en setups multiagente (`.agents/skills` / `.claude/skills`)
 
-## Funciones
+## Características
 
-- Bucle de dos skills
-- Verificación en archivos vivos
-- Libro de procedencia
-- Memoria agnóstica del backend
-- Portable y seguro por defecto
+- **Bucle de dos habilidades** — aprender (`distill-skill`) y olvidar lo incorrecto (`skill-audit`)
+- **Verificación contra archivos vivos** — cada afirmación estructural se comprueba contra el árbol actual
+- **Libro de procedencia** — señal barata de deriva (`source_of_truth` + `last_verified_git`)
+- **Memoria independiente del backend** — mem0, claude-mem o notas simples; se detiene de forma limpia si no hay nada
+- **Portable** — sin IDs de herramientas ligadas a un host; funciona entre clientes Agent Skills
+- **Seguro por defecto** — la auditoría es solo informe salvo con `--fix`; sin borrados silenciosos
+- **Rechazo duro de ubicación incorrecta** — preferir código/config/tests a inventar una habilidad
+- **Divulgación progresiva** — cuerpos `SKILL.md` delgados; detalle en `references/`
 
 ## Instalación
 
@@ -82,38 +92,38 @@ session work → memory → distill → SKILL.md (+ ledger)
 npx skills add alexio777/learn-on-the-job
 ```
 
-### Solo skills concretas
+### Solo habilidades concretas
 
 ```bash
 npx skills add alexio777/learn-on-the-job --skill distill-skill --skill skill-audit
 ```
 
-### Global
+### Instalación global (todos los proyectos)
 
 ```bash
 npx skills add alexio777/learn-on-the-job -g
 ```
 
-### Agentes concretos
+### Apuntar a agentes concretos
 
 ```bash
 npx skills add alexio777/learn-on-the-job -a claude-code -a codex -a cursor
 ```
 
-### Solo listar
+### Listar el contenido del paquete (sin instalar)
 
 ```bash
 npx skills add alexio777/learn-on-the-job --list
 ```
 
-### Usar sin instalar
+### Uso puntual sin instalar
 
 ```bash
 npx skills use alexio777/learn-on-the-job@distill-skill
 npx skills use alexio777/learn-on-the-job@skill-audit
 ```
 
-### Clone local
+### Desde un checkout local
 
 ```bash
 git clone https://github.com/alexio777/learn-on-the-job.git
@@ -121,29 +131,53 @@ npx skills add ./learn-on-the-job --list
 npx skills add ./learn-on-the-job -g -y
 ```
 
-### Actualizar
+### Actualizar más tarde
 
 ```bash
 npx skills update distill-skill skill-audit
+# or
+npx skills update
 ```
 
-## Requisitos
+## Requisitos previos
 
-| Requirement | Why |
-|-------------|-----|
-| **Git repo** | short SHAs; `git log` |
-| **Project memory** | distill input |
-| **Agent Skills host** | Claude Code, Codex, Cursor, … |
+| Requisito | Por qué |
+|-----------|---------|
+| **Repositorio Git** | El libro guarda SHA cortos; la deriva usa `git log` |
+| **Memoria de proyecto** | Algo que distill pueda leer (ver abajo) |
+| **Host Agent Skills** | Claude Code, Codex, Cursor, Kimi, Grok, OpenCode, … |
 
-**Memoria:** 1) mem0 2) claude-mem 3) notas. Si no hay, parada limpia.
+### Backends de memoria (gana el primero disponible)
+
+1. **mem0** (o MCP/API similar de memoria de proyecto) — filtrar a este repositorio
+2. **claude-mem** / almacén local de observaciones
+3. **Notas en el sistema de archivos** — `MEMORY.md`, `docs/memory/`, transcripciones de sesión que indiques
+
+Si nada produce memorias con alcance de proyecto, `distill-skill` **se detiene de forma limpia** e informa qué buscó. Nunca inventa memorias.
 
 ## Inicio rápido
 
-1. Trabaja varias sesiones con memoria.
-2. **distill-skill**: «Destila un skill de cómo desplegamos».
-3. Revisa `.agents/skills/<name>/SKILL.md` y haz commit.
-4. **skill-audit**: «Audita skills del repo por pudrición».
-5. `skill-audit --fix` · 6. `distill-skill <name>`
+1. Trabaja en un repositorio unas cuantas sesiones con la memoria activa (o pega notas de sesión).
+2. Pide al agente que ejecute **distill-skill**:
+
+   > Destila una habilidad sobre cómo desplegamos esta aplicación.
+
+   O modo por lotes (sin tema):
+
+   > Ejecuta distill-skill en modo por lotes para cada clúster denso de memoria.
+
+3. Revisa el `.agents/skills/<name>/SKILL.md` propuesto y la entrada del libro. Haz commit cuando estés contento.
+4. Tras más trabajo, ejecuta **skill-audit**:
+
+   > Audita las habilidades del repositorio en busca de podredumbre.
+
+5. Solo lint mecánico:
+
+   > skill-audit --fix
+
+6. Para refrescar contenido, ejecuta los seguimientos impresos:
+
+   > distill-skill deploy-wrangler
 
 ## Cómo funciona el bucle
 
@@ -163,53 +197,73 @@ npx skills update distill-skill skill-audit
                     REFRESH ──► distill-skill again
 ```
 
-### Reglas duras
+### Reglas duras (ambas habilidades)
 
-1. Memoria cruda; skills curadas.
-2. Verificar archivos vivos.
-3. Audit detecta; distill re-verifica.
-4. Código/config/tests primero.
-5. Sin commit silencioso.
+1. **La memoria es cruda; las habilidades están curadas.** Nunca vuelques la memoria literalmente.
+2. **Verifica contra archivos vivos.** Las afirmaciones no verificadas se convierten en matices, no en aserciones.
+3. **La auditoría detecta; distill re-verifica.** La auditoría no reescribe cuerpos de habilidades en silencio.
+4. **Rechazo duro de ubicación incorrecta.** Preferir código/config/tests a inventar una habilidad.
+5. **Puerta de revisión humana.** No hagas commit silencioso de habilidades destiladas.
 
-## Referencia de skills
+## Referencia de habilidades
 
 ### distill-skill
 
-**Cuándo: cristalizar memoria en skills auto-cargables.**
+**Cuándo usarlo:** cristalizar memoria en habilidades de carga automática; pase learn-on-the-job; convertir patrones repetidos en `SKILL.md`.
 
-| Mode | Input | Behavior |
-|------|-------|----------|
-| Single | topic / name | one skill |
-| Batch | empty topic | every dense cluster (>5 → plan first) |
+| Modo | Entrada | Comportamiento |
+|------|---------|----------------|
+| Único | Tema o nombre de habilidad | Destilar una habilidad |
+| Lote | Tema vacío | Cada clúster denso (tope: planificar primero si >5 habilidades) |
 
-**Pipeline:** memory → cluster → dedup → verify → write → ledger → gate → report.
+**Pipeline:** localizar memoria → agrupar → deduplicar/etiquetar (NEW/UPDATE/SKIP/PRUNE) → extraer y marcar → verificar en vivo → escribir → libro → puerta keep-iff-improves → informe.
 
-Writes `.agents/skills/` (or `.claude/skills/`). **One tree per repo.**
+**Etiquetas:**
 
-[SKILL.md](../../skills/distill-skill/SKILL.md).
+| Etiqueta | Acción |
+|----------|--------|
+| NEW | Crear `SKILL.md` |
+| UPDATE | Reescritura compacta (nunca append / nunca «Recent updates») |
+| SKIP | Dejar intacto |
+| PRUNE | Proponer borrado (sin `rm` silencioso) |
+
+**Escribe:**
+
+```text
+.agents/skills/<name>/SKILL.md          # preferred cross-agent default
+.agents/distill-skill-ledger.json
+```
+
+Si el repositorio ya usa `.claude/skills/`, se usa ese árbol y la ruta de libro correspondiente. **Un árbol por repositorio — sin doble escritura.**
+
+Detalles: [skills/distill-skill/SKILL.md](../../skills/distill-skill/SKILL.md) y sus `references/`.
 
 ### skill-audit
 
-**Cuándo: auditar KEEP/REFRESH/MERGE/PRUNE.**
+**Cuándo usarlo:** auditar / refrescar / podar habilidades; comprobar podredumbre; clasificar KEEP/REFRESH/MERGE/PRUNE.
 
-| Flag | Meaning |
-|------|---------|
-| `--report-only` | never write (default multi) |
-| `--fix` | mechanical lint + confirmed PRUNEs only |
-| `--changed-since <ref>` | only skills whose sources changed since `<ref>` |
+| Flag | Significado |
+|------|-------------|
+| `--report-only` | Nunca escribe (predeterminado en ejecuciones multi-habilidad) |
+| `--fix` | Solo lint mecánico + ajuste de descripciones + PRUNE confirmados |
+| `--changed-since <ref>` | Solo habilidades cuyas fuentes cambiaron desde `<ref>` |
 
-| Label | Meaning | Next |
-|-------|---------|------|
-| KEEP | sources clean | — |
-| REFRESH | drift / stale | `distill-skill <name>` |
-| MERGE | overlap | user picks owner |
-| PRUNE | subject gone | confirm delete + ledger |
+**Etiquetas primarias:**
 
-[SKILL.md](../../skills/skill-audit/SKILL.md).
+| Etiqueta | Significado | Reescritura de contenido |
+|----------|-------------|--------------------------|
+| KEEP | Fuentes limpias, disparador nítido | — |
+| REFRESH | Deriva o afirmaciones obsoletas | Ejecutar `distill-skill <name>` |
+| MERGE | Solapamiento en las mismas fuentes | El usuario elige el dueño |
+| PRUNE | El sujeto desapareció | Confirmar borrado + quitar del libro |
+
+**Flags secundarios** (nunca sustituyen la etiqueta primaria): `prime?`, `untested-gate?`, flags de uso opcionales `never-loaded` / `hot-but-flagged`.
+
+Detalles: [skills/skill-audit/SKILL.md](../../skills/skill-audit/SKILL.md).
 
 ## Libro de procedencia
 
-Sidecar (no bajo `skills/`):
+Archivo satélite (nunca bajo `skills/`, para que no se cargue automáticamente):
 
 ```json
 {
@@ -221,72 +275,120 @@ Sidecar (no bajo `skills/`):
 }
 ```
 
-Fields: `source_of_truth`, `last_verified_git`, `source_memory_ids`, optional `behavior_tested`.
+| Campo | Propósito |
+|-------|-----------|
+| `source_of_truth` | Archivos vivos que mapea la habilidad — señal barata de deriva |
+| `last_verified_git` | SHA corto cuando se confirmaron las afirmaciones por última vez |
+| `source_memory_ids` | Procedencia de vuelta a la memoria |
+| `behavior_tested` | Resultado RED/GREEN opcional para habilidades de disciplina |
 
-[schema](../../skills/distill-skill/references/ledger-schema.md) · [example](../../examples/sample-ledger.json)
+Esquema completo: [skills/distill-skill/references/ledger-schema.md](../../skills/distill-skill/references/ledger-schema.md).  
+Ejemplo: [examples/sample-ledger.json](../../examples/sample-ledger.json).
 
-## Un buen skill destilado
+## Cómo se ve una buena habilidad destilada
 
-- description = disparador preciso
-- cuerpo = mapa + pasos + trampas
-- objetivo 40–90 líneas
+- **Description** = disparador preciso de carga automática (tareas, archivos, verbos) — no un volcado de flujo de trabajo
+- **Cuerpo** = mapa + pasos + trampas; preferir enlaces a archivos vivos sobre contenido copiado
+- **Presupuesto de líneas** = objetivo 40–90 líneas; avisar pasadas 120; dividir pasadas ~160
+- **Mapa vs disciplina** = los mapas de hechos necesitan verificación en vivo; las reglas de puerta pueden usar RED/GREEN opcional
 
-[template](../../skills/distill-skill/assets/skill-template.md)
+Plantilla: [skills/distill-skill/assets/skill-template.md](../../skills/distill-skill/assets/skill-template.md).  
+Ejemplo: [examples/sample-skill/SKILL.md](../../examples/sample-skill/SKILL.md).
 
 ## Estructura del paquete
 
 ```text
 skills/
-  distill-skill/   SKILL.md + assets/ + references/
-  skill-audit/     SKILL.md + references/
+  distill-skill/
+    SKILL.md
+    assets/skill-template.md
+    references/
+      memory-backends.md
+      skill-shape.md
+      ledger-schema.md
+      behavioral-gate.md
+  skill-audit/
+    SKILL.md
+    references/
+      labels.md
+      report-format.md
 examples/
-docs/i18n/         README.<lang>.md
+  sample-ledger.json
+  sample-skill/SKILL.md
+docs/i18n/
+  README.<lang>.md          # translations of this document
 ```
 
 ## Compatibilidad de hosts
 
-| Host examples | Typical path |
-|---------------|--------------|
+| Ejemplos de host | Ruta típica de habilidades del proyecto |
+|------------------|------------------------------------------|
 | Amp, Cursor, Codex, Gemini CLI, Kimi, Cline, … | `.agents/skills/` |
 | Claude Code | `.claude/skills/` |
-| Global | `~/.agents/skills/`, `~/.claude/skills/` |
+| Habilidades de usuario globales | `~/.agents/skills/`, `~/.claude/skills/`, … |
+
+`npx skills add` instala en los agentes que selecciones. Distill **escribe** habilidades locales al proyecto para que se puedan commitear y compartir con el equipo.
 
 ## Seguridad y privacidad
 
-- No destructivo por defecto
-- No edita skills globales
-- Borrar solo con confirmación
-- Sin commit silencioso
-- Sin secretos en skills
+- **No destructivo por defecto** — skill-audit es solo informe salvo con `--fix`
+- **Nunca edita habilidades globales del usuario** — solo informa solapamiento
+- **Nunca borra directorios de habilidades sin confirmación**
+- **Sin commits silenciosos** — puerta de revisión humana sobre la salida de distill
+- **La memoria sigue siendo tuya** — este paquete solo aporta instrucciones; no llama a casa
+- **RED/GREEN de comportamiento** es opcional si el host no tiene subagentes (flag `untested-gate?`)
 
-## FAQ
+No pongas secretos en habilidades destiladas. Prefiere punteros a *nombres* de variables de entorno, no valores.
 
-**mem0 required?** No.
+## Preguntas frecuentes
 
-**Overwrite skills?** Solo UPDATEs elegidos.
+**¿Necesito mem0?**  
+No. Cualquier superficie de memoria funciona, incluidas notas pegadas. Sin fuente de memoria, distill se detiene con un mensaje claro.
 
-**Where to put skills?** Preferir `.agents/skills/`.
+**¿Sobrescribirá mis habilidades existentes?**  
+Solo las que selecciones para UPDATE durante distill. La auditoría nunca reescribe cuerpos; REFRESH siempre vuelve a distill.
 
-**Why is stale worse?** El auto-load inyecta un mapa falso.
+**¿Dónde deben vivir las habilidades?**  
+Prefiere `.agents/skills/` en repositorios multiagente. Mantén coherencia con el árbol que ya usa tu equipo.
 
-**Only one skill?** Sí, bucle más débil.
+**¿Por qué una habilidad caducada es peor que ninguna?**  
+La carga automática inyecta un mapa incorrecto en el contexto del agente en tareas coincidentes. skill-audit existe para atrapar eso.
 
-**Official affiliation?** No.
+**¿Puedo usar solo una de las dos habilidades?**  
+Sí, pero el bucle es más débil. Distill sin auditoría acumula podredumbre; auditoría sin distill no tiene contenido de calidad que mantener.
+
+**¿Está afiliado a Anthropic / Vercel / OpenAI?**  
+No. Sigue el formato abierto [Agent Skills](https://agentskills.io) e instala vía el CLI comunitario `npx skills`.
 
 ## Desarrollo
 
 ```bash
 git clone https://github.com/alexio777/learn-on-the-job.git
 cd learn-on-the-job
+
+# Discover skills in this package
 npx skills add ./ --list
+
+# Local smoke install
 npx skills add ./ --skill distill-skill --skill skill-audit -g -y
+
+# CI-style frontmatter checks run on push (see .github/workflows/)
 ```
 
-### Guidelines
+Notas para contribuidores: [AGENTS.md](../../AGENTS.md). Registro de cambios: [CHANGELOG.md](../../CHANGELOG.md).
 
-1. SKILL.md ligero 2. description=disparadores 3. portable 4. name=directorio 5. version/CHANGELOG 6. examples/
+### Pautas de edición
 
-English (`README.md`) is the source of truth for translations.
+1. Mantén cada `skills/*/SKILL.md` delgado; pon la profundidad en `references/`.
+2. Las descriptions son **solo disparadores** — sin volcados de flujo en el frontmatter.
+3. Mantén portabilidad: sin IDs de herramientas del host, sin rutas home absolutas.
+4. `name` en el frontmatter debe coincidir con el nombre del directorio padre.
+5. Sube `metadata.version` y `CHANGELOG.md` en cambios visibles al usuario.
+6. Las demos viven bajo `examples/`, nunca bajo `skills/` (o se instalan).
+
+### Actualizar traducciones
+
+El inglés (`README.md`) es la fuente de verdad. Las traducciones viven en `docs/i18n/README.<lang>.md`. Cuando cambies documentación de usuario, actualiza primero el inglés y luego refresca las traducciones.
 
 ## Licencia
 
@@ -294,7 +396,7 @@ English (`README.md`) is the source of truth for translations.
 
 ## Relacionado
 
-- [Agent Skills](https://agentskills.io)
-- [skills.sh](https://skills.sh)
+- [Especificación Agent Skills](https://agentskills.io)
+- [skills.sh](https://skills.sh) — descubrir e instalar habilidades
 - [npx skills CLI](https://github.com/vercel-labs/skills)
-- [GitHub](https://github.com/alexio777/learn-on-the-job)
+- [Este paquete en GitHub](https://github.com/alexio777/learn-on-the-job)

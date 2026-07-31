@@ -1,10 +1,10 @@
-# Learn on the Job (Eesti)
+# Learn on the Job
 
 [![skills.sh](https://img.shields.io/badge/skills.sh-alexio777%2Flearn--on--the--job-0a0a0a?logo=vercel&logoColor=white)](https://skills.sh/alexio777/learn-on-the-job)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-brightgreen)](https://agentskills.io)
 
-**Languages:**
+**Keeled:**
 [English](../../README.md) ·
 [中文](README.zh.md) ·
 [日本語](README.ja.md) ·
@@ -33,24 +33,31 @@
 [Latviešu](README.lv.md) ·
 [Lietuvių](README.lt.md) ·
 [Gaeilge](README.ga.md) ·
-[Malti](README.mt.md)
+[Malti](README.mt.md) ·
+[kõik tõlked](README.md)
 
 ---
 
-Muudab **projektimälu** kureeritud auto-load oskusteks — ja takistab mädanemist.
+Agendi oskused, mis muudavad **projektimälu** kureeritud, automaatselt laetavateks oskusteks — ja takistavad nende mädanemist.
 
-Enamik mälusüsteeme ainult **kogub**. See pakett sulgeb tsükli kahe oskusega:
+Enamik mälusüsteeme ainult **kogub**. Nad mäletavad kõike: ummikteid, ajutisi häkke, aegunud järeldusi. See pakett sulgeb tsükli kahe teineteist täiendava oskusega:
 
-| Skill | Role |
+| Oskus | Roll |
 |-------|------|
-| **[distill-skill](../../skills/distill-skill/SKILL.md)** | Memory → verified `SKILL.md` + provenance ledger |
-| **[skill-audit](../../skills/skill-audit/SKILL.md)** | Drift / overlap / bloat → **KEEP · REFRESH · MERGE · PRUNE** |
+| **[distill-skill](../../skills/distill-skill/SKILL.md)** | Mälu → kontrollitud `SKILL.md` + päritoluraamat |
+| **[skill-audit](../../skills/skill-audit/SKILL.md)** | Triiv / kattuvus / paisumine → **KEEP · REFRESH · MERGE · PRUNE** |
 
-Any [Agent Skills](https://agentskills.io) host. Install with [`npx skills`](https://github.com/vercel-labs/skills). Discover on [skills.sh](https://skills.sh).
+Töötab mis tahes [Agent Skills](https://agentskills.io)–ühilduva hostiga: Claude Code, Codex, Cursor, Kimi Code, Grok Build, OpenCode, Copilot ja sarnased. Paigalda ühe korra käsuga [`npx skills`](https://github.com/vercel-labs/skills); avasta [skills.sh](https://skills.sh)-st.
 
-## Why this exists
+## Miks see olemas on
 
-Coding agents are stronger when they reuse what they learned **in your repo**. Raw memory is a poor auto-load trigger. **Learn on the Job** crystallizes verified patterns into skills and audits them so stale maps do not poison the next task.
+Kodeerimisagendid on targemad, kui nad saavad taaskasutada seda, mida nad **sinu repositooriumis** õppisid. Seansimälu (mem0, claude-mem, märkmed) on hea kogumiseks — aga toores mälu on kehv automaatse laadimise päästik:
+
+- see segab püsivaid fakte ühekordse silumisega
+- see vananeb, kui kood liigub
+- see ei õpeta agendile, *millal* teadmisi laadida
+
+**Agent Skills** lahendavad avastamise ja järk-järgulise laadimise. **Learn on the Job** on puuduv sild: kristalliseeri kontrollitud mustrid oskusteks, seejärel auditeeri neid, et vananenud kaardid ei mürgitaks järgmist ülesannet.
 
 ```text
 session work → memory → distill → SKILL.md (+ ledger)
@@ -59,61 +66,64 @@ session work → memory → distill → SKILL.md (+ ledger)
                                          (KEEP / REFRESH / MERGE / PRUNE)
 ```
 
-## Who it is for
+## Kellele see on
 
-- Teams running agents daily on long-lived repos
-- Project memory without reusable skills
-- Maintainers who want skills that point at live files
-- Multi-agent layouts (`.agents/skills` / `.claude/skills`)
+- Meeskonnad, kes käitavad kodeerimisagente **igapäevaselt** pikaealistel repositooriumidel
+- Kõik, kellel on juba projektimälu, aga kes ei muuda seda kunagi taaskasutatavateks oskusteks
+- Haldajad, kes soovivad oskusi, mis **osutavad elavatele failidele**, mitte wiki-stiilis kopeerimist, mis triivib
+- Inimesed, kes tarnevad oskusi mitme agendi seadistustesse (`.agents/skills` / `.claude/skills`)
 
-## Features
+## Omadused
 
-- Two-skill loop (distill / audit)
-- Live-file verification
-- Provenance ledger
-- Backend-agnostic memory
-- Portable, safe by default, progressive disclosure
+- **Kahe oskuse tsükkel** — õpi (`distill-skill`) ja unusta vale (`skill-audit`)
+- **Elavate failide kontroll** — iga kandev väide kontrollitakse praeguse puu vastu
+- **Päritoluraamat** — odav triivi signaal (`source_of_truth` + `last_verified_git`)
+- **Taustast sõltumatu mälu** — mem0, claude-mem või tavalised märkmed; sulgub ohutult, kui midagi pole
+- **Portatiivne** — ilma hostispetsiifiliste tööriista-ID-deta; töötab Agent Skills klientide peal
+- **Vaikimisi ohutu** — audit on ainult aruanne, kui ei anna `--fix`; ilma vaiksete kustutusteta
+- **Paigutuse range ebaõnnestumine** — eelistab koodi/konfiguratsiooni/teste oskuse leiutamise asemel
+- **Järk-järguline avalikustamine** — saledad `SKILL.md` kehad; detailid `references/`-is
 
-## Install
+## Paigaldamine
 
-### Recommended
+### Soovitatav
 
 ```bash
 npx skills add alexio777/learn-on-the-job
 ```
 
-### Specific skills only
+### Ainult kindlad oskused
 
 ```bash
 npx skills add alexio777/learn-on-the-job --skill distill-skill --skill skill-audit
 ```
 
-### Global
+### Globaalne paigaldus (kõik projektid)
 
 ```bash
 npx skills add alexio777/learn-on-the-job -g
 ```
 
-### Specific agents
+### Sihi kindlaid agente
 
 ```bash
 npx skills add alexio777/learn-on-the-job -a claude-code -a codex -a cursor
 ```
 
-### List only
+### Paketi sisu loend (ilma paigalduseta)
 
 ```bash
 npx skills add alexio777/learn-on-the-job --list
 ```
 
-### Use without installing
+### Ühekordne kasutus ilma paigaldamata
 
 ```bash
 npx skills use alexio777/learn-on-the-job@distill-skill
 npx skills use alexio777/learn-on-the-job@skill-audit
 ```
 
-### Local clone
+### Kohalikust kloonist
 
 ```bash
 git clone https://github.com/alexio777/learn-on-the-job.git
@@ -121,31 +131,55 @@ npx skills add ./learn-on-the-job --list
 npx skills add ./learn-on-the-job -g -y
 ```
 
-### Update
+### Hilisem uuendamine
 
 ```bash
 npx skills update distill-skill skill-audit
+# or
+npx skills update
 ```
 
-## Prerequisites
+## Eeltingimused
 
-| Requirement | Why |
-|-------------|-----|
-| **Git repo** | short SHAs; `git log` |
-| **Project memory** | distill input |
-| **Agent Skills host** | Claude Code, Codex, Cursor, … |
+| Nõue | Miks |
+|------|------|
+| **Git-repositoorium** | Raamat salvestab lühikesi SHA-sid; triiv kasutab `git log`-i |
+| **Projektimälu** | Midagi, mida distill loeb (vt allpool) |
+| **Agent Skills host** | Claude Code, Codex, Cursor, Kimi, Grok, OpenCode, … |
 
-**Memory backends:** 1) mem0 2) claude-mem 3) notes. If none, `distill-skill` stops cleanly. (Eesti)
+### Mälu taustad (esimene saadaolev võidab)
 
-## Quickstart
+1. **mem0** (või sarnane projektimälu MCP/API) — filtreeri sellele repositooriumile
+2. **claude-mem** / kohalik vaatluste salvestus
+3. **Failisüsteemi märkmed** — `MEMORY.md`, `docs/memory/`, seansikirjed, millele osutad
 
-1. Work a few sessions with memory on.
-2. **distill-skill**: “Distill a skill for how we deploy.”
-3. Review `.agents/skills/<name>/SKILL.md` and commit.
-4. **skill-audit**: “Audit repo skills for rot.”
-5. `skill-audit --fix` · 6. `distill-skill <name>`
+Kui midagi ei anna projektiulatusega mälestusi, `distill-skill` **peatub puhtalt** ja teatab, mida otsis. See ei leiuta kunagi mälestusi.
 
-## How the loop works
+## Kiirstart
+
+1. Tööta mõned seansid repositooriumis mäluga sisse lülitatult (või kleebi seansimärkmed).
+2. Palu agendil käivitada **distill-skill**:
+
+   > Destilleeri oskus selle kohta, kuidas me seda rakendust juurutame.
+
+   Või partiirežiim (ilma teemata):
+
+   > Käivita distill-skill partiirežiimis iga tiheda mäluklastri jaoks.
+
+3. Vaata üle pakutud `.agents/skills/<name>/SKILL.md` ja raamatu kanne. Tee commit, kui oled rahul.
+4. Pärast edasist tööd käivita **skill-audit**:
+
+   > Auditeeri meie repo oskusi mädanemise suhtes.
+
+5. Ainult mehaanilise lindi jaoks:
+
+   > skill-audit --fix
+
+6. Sisu värskendamiseks käivita trükitud järeltoimingud:
+
+   > distill-skill deploy-wrangler
+
+## Kuidas tsükkel töötab
 
 ```text
   session work
@@ -163,53 +197,73 @@ npx skills update distill-skill skill-audit
                     REFRESH ──► distill-skill again
 ```
 
-### Hard rules
+### Rangad reeglid (mõlemad oskused)
 
-1. Memory is raw; skills are curated.
-2. Verify against live files.
-3. Audit detects; distill re-verifies.
-4. Prefer code/config/tests first.
-5. No silent commits.
+1. **Mälu on toores; oskused on kureeritud.** Ära kunagi viska mälu sõna-sõnalt maha.
+2. **Kontrolli elavate failide vastu.** Kontrollimata väited muutuvad ettevaatusteks, mitte kinnitusteks.
+3. **Audit tuvastab; distill kontrollib uuesti.** Audit ei kirjuta oskuste kehasid vaikselt ümber.
+4. **Paigutuse range ebaõnnestumine.** Eelista koodi/konfiguratsiooni/teste oskuse leiutamise asemel.
+5. **Inimese ülevaatuse värav.** Ära tee destilleeritud oskustest vaikset commitit.
 
-## Skill reference
+## Oskuste viide
 
 ### distill-skill
 
-**When: crystallize memory into auto-loading skills.**
+**Millal kasutada:** kristalliseeri mälu automaatselt laetavateks oskusteks; learn-on-the-job läbiminek; muuda korduvad mustrid `SKILL.md`-ks.
 
-| Mode | Input | Behavior |
-|------|-------|----------|
-| Single | topic / name | one skill |
-| Batch | empty topic | every dense cluster (>5 → plan first) |
+| Režiim | Sisend | Käitumine |
+|--------|--------|-----------|
+| Üksik | Teema või oskuse nimi | Destilleerib ühe oskuse |
+| Partii | Tühi teema | Iga tihe klaster (lagi: planeeri esmalt, kui >5 oskust) |
 
-**Pipeline:** memory → cluster → dedup → verify → write → ledger → gate → report.
+**Torustik:** leia mälu → grupeeri → deduplikeeri/märgista (NEW/UPDATE/SKIP/PRUNE) → tõmba ja sildista → kontrolli elavalt → kirjuta → raamat → keep-iff-improves värav → aruanne.
 
-Writes `.agents/skills/` (or `.claude/skills/`). **One tree per repo.**
+**Sildid:**
 
-[SKILL.md](../../skills/distill-skill/SKILL.md).
+| Silt | Tegevus |
+|------|---------|
+| NEW | Loo `SKILL.md` |
+| UPDATE | Kompaktne ümberkirjutus (mitte kunagi lisa / mitte kunagi „Recent updates“) |
+| SKIP | Jäta puutumata |
+| PRUNE | Paku kustutamist (ilma vaikse `rm`-ita) |
+
+**Kirjutab:**
+
+```text
+.agents/skills/<name>/SKILL.md          # preferred cross-agent default
+.agents/distill-skill-ledger.json
+```
+
+Kui repo juba kasutab `.claude/skills/`, kasutatakse seda puud + vastavat raamatu teed. **Üks puu repositooriumi kohta — topeltkirjutust pole.**
+
+Üksikasjad: [skills/distill-skill/SKILL.md](../../skills/distill-skill/SKILL.md) ja selle `references/`.
 
 ### skill-audit
 
-**When: audit rot KEEP/REFRESH/MERGE/PRUNE.**
+**Millal kasutada:** auditeeri / värskenda / kärbi oskusi; kontrolli mädanemist; klassifitseeri KEEP/REFRESH/MERGE/PRUNE.
 
-| Flag | Meaning |
-|------|---------|
-| `--report-only` | never write (default multi) |
-| `--fix` | mechanical lint + confirmed PRUNEs only |
-| `--changed-since <ref>` | only skills whose sources changed since `<ref>` |
+| Lipp | Tähendus |
+|------|----------|
+| `--report-only` | Ära kunagi kirjuta (vaikimisi mitme oskuse käitustel) |
+| `--fix` | Ainult mehaaniline lint + kirjelduse tihendamine + kinnitatud PRUNE-d |
+| `--changed-since <ref>` | Ainult oskused, mille allikad on muutunud alates `<ref>`-st |
 
-| Label | Meaning | Next |
-|-------|---------|------|
-| KEEP | sources clean | — |
-| REFRESH | drift / stale | `distill-skill <name>` |
-| MERGE | overlap | user picks owner |
-| PRUNE | subject gone | confirm delete + ledger |
+**Peamised sildid:**
 
-[SKILL.md](../../skills/skill-audit/SKILL.md).
+| Silt | Tähendus | Sisu ümberkirjutus |
+|------|----------|---------------------|
+| KEEP | Allikad puhtad, päästik selge | — |
+| REFRESH | Triiv või vananenud väited | Käivita `distill-skill <name>` |
+| MERGE | Kattuvus samadel allikatel | Kasutaja valib omaniku |
+| PRUNE | Teema kadunud | Kinnita kustutamine + raamatu eemaldus |
 
-## Provenance ledger
+**Kõrvalmärgid** (ei asenda kunagi peamist silti): `prime?`, `untested-gate?`, valikulised kasutusmärgid `never-loaded` / `hot-but-flagged`.
 
-Sidecar (not under `skills/`):
+Üksikasjad: [skills/skill-audit/SKILL.md](../../skills/skill-audit/SKILL.md).
+
+## Päritoluraamat (provenance ledger)
+
+Kõrvalfail (mitte kunagi `skills/` all, et see ei laeks automaatselt):
 
 ```json
 {
@@ -221,80 +275,128 @@ Sidecar (not under `skills/`):
 }
 ```
 
-Fields: `source_of_truth`, `last_verified_git`, `source_memory_ids`, optional `behavior_tested`.
+| Väli | Eesmärk |
+|------|---------|
+| `source_of_truth` | Elavad failid, mida oskus kaardistab — odav triivi signaal |
+| `last_verified_git` | Lühike SHA, mil väited viimati kinnitati |
+| `source_memory_ids` | Päritolu tagasi mällu |
+| `behavior_tested` | Valikuline RED/GREEN tulemus distsipliinioskustele |
 
-[schema](../../skills/distill-skill/references/ledger-schema.md) · [example](../../examples/sample-ledger.json)
+Täielik skeem: [skills/distill-skill/references/ledger-schema.md](../../skills/distill-skill/references/ledger-schema.md).  
+Näide: [examples/sample-ledger.json](../../examples/sample-ledger.json).
 
-## What a good distilled skill looks like
+## Kuidas hea destilleeritud oskus välja näeb
 
-- description = precise trigger
-- body = map + steps + gotchas
-- target 40–90 lines
+- **Description** = täpne automaatse laadimise päästik (ülesanded, failid, tegusõnad) — mitte töövoo dump
+- **Keha** = kaart + sammud + lõksud; eelista linke elavatele failidele kopeeritud sisu asemel
+- **Rea eelarve** = siht 40–90 rida; hoiatus üle 120; jaga ~160 juures
+- **Kaart vs distsipliin** = faktikaardid vajavad elavat kontrolli; väravareeglid võivad kasutada valikulist RED/GREEN
 
-[template](../../skills/distill-skill/assets/skill-template.md)
+Mall: [skills/distill-skill/assets/skill-template.md](../../skills/distill-skill/assets/skill-template.md).  
+Näidis: [examples/sample-skill/SKILL.md](../../examples/sample-skill/SKILL.md).
 
-## Package layout
+## Paketi paigutus
 
 ```text
 skills/
-  distill-skill/   SKILL.md + assets/ + references/
-  skill-audit/     SKILL.md + references/
+  distill-skill/
+    SKILL.md
+    assets/skill-template.md
+    references/
+      memory-backends.md
+      skill-shape.md
+      ledger-schema.md
+      behavioral-gate.md
+  skill-audit/
+    SKILL.md
+    references/
+      labels.md
+      report-format.md
 examples/
-docs/i18n/         README.<lang>.md
+  sample-ledger.json
+  sample-skill/SKILL.md
+docs/i18n/
+  README.<lang>.md          # translations of this document
 ```
 
-## Host compatibility
+## Hosti ühilduvus
 
-| Host examples | Typical path |
-|---------------|--------------|
+| Hosti näited | Tüüpiline projekti oskuste tee |
+|--------------|--------------------------------|
 | Amp, Cursor, Codex, Gemini CLI, Kimi, Cline, … | `.agents/skills/` |
 | Claude Code | `.claude/skills/` |
-| Global | `~/.agents/skills/`, `~/.claude/skills/` |
+| Globaalsed kasutajaoskused | `~/.agents/skills/`, `~/.claude/skills/`, … |
 
-## Safety and privacy
+`npx skills add` paigaldab valitud agentidesse. Distill **kirjutab** projekti kohalikud oskused, et neid saaks commitida ja meeskonnaga jagada.
 
-- Non-destructive by default
-- Never edits global skills
-- No deletes without confirmation
-- No silent commits
-- No secrets in skills
+## Ohutus ja privaatsus
 
-## FAQ
+- **Vaikimisi mittehävitav** — skill-audit on ainult aruanne, kui ei anna `--fix`
+- **Ei muuda kunagi kasutaja globaalseid oskusi** — ainult teatab kattuvusest
+- **Ei kustuta kunagi oskuste katalooge ilma kinnituseta**
+- **Ilma vaiksete commitideta** — inimese ülevaatuse värav distilli väljundil
+- **Mälu jääb sinu omaks** — see pakett tarnib ainult juhiseid; see ei helista koju
+- **Käitumuslik RED/GREEN** on valikuline, kui hostil puuduvad almagendid (märgitud `untested-gate?`)
 
-**mem0 required?** No.
+Ära pane saladusi destilleeritud oskustesse. Eelista osutusi keskkonnamuutujate *nimedele*, mitte väärtustele.
 
-**Overwrite skills?** Only chosen UPDATEs.
+## KKK
 
-**Where to put skills?** Prefer `.agents/skills/`.
+**Kas mul on vaja mem0-d?**  
+Ei. Iga mälupind töötab, sealhulgas märkmed, mille kleepid. Ilma mälulallikata peatub distill selge teatega.
 
-**Why is stale worse?** Auto-load injects a wrong map.
+**Kas see kirjutab mu olemasolevad oskused üle?**  
+Ainult oskused, mille valite distillis UPDATE jaoks. Audit ei kirjuta kunagi kehasid ümber; REFRESH suunab alati tagasi distilli.
 
-**Only one skill?** Yes, weaker loop.
+**Kuhu oskused peaksid minema?**  
+Eelista `.agents/skills/` mitme agendi repositooriumide jaoks. Jää järjepidevaks puuga, mida su meeskond juba kasutab.
 
-**Official affiliation?** No.
+**Miks on vananenud oskus halvem kui oskuseta?**  
+Automaatne laadimine süstib valesse kaarti agendi konteksti sobivatel ülesannetel. skill-audit on selle püüdmiseks.
 
-## Development
+**Kas saan kasutada ainult ühte kahest oskusest?**  
+Jah, aga tsükkel on nõrgem. Distill ilma auditita kogub mädanemist; audit ilma distillita ei oma kvaliteetset sisu, mida hoida.
+
+**Kas see on seotud Anthropic / Vercel / OpenAI-ga?**  
+Ei. See järgib avatud [Agent Skills](https://agentskills.io) vormingut ja paigaldatakse kogukonna `npx skills` CLI kaudu.
+
+## Arendus
 
 ```bash
 git clone https://github.com/alexio777/learn-on-the-job.git
 cd learn-on-the-job
+
+# Discover skills in this package
 npx skills add ./ --list
+
+# Local smoke install
 npx skills add ./ --skill distill-skill --skill skill-audit -g -y
+
+# CI-style frontmatter checks run on push (see .github/workflows/)
 ```
 
-### Guidelines
+Kaastöötaja märkmed: [AGENTS.md](../../AGENTS.md). Muudatuste logi: [CHANGELOG.md](../../CHANGELOG.md).
 
-1. Lean SKILL.md 2. description=triggers only 3. portable 4. name=directory 5. version/CHANGELOG 6. demos in examples/
+### Muutmise juhised
 
-English (`README.md`) is the source of truth for translations.
+1. Hoia iga `skills/*/SKILL.md` saledana; pane sügavus `references/`-i.
+2. Kirjeldused on **ainult päästikud** — frontmatteris pole töövoo dumpe.
+3. Jää portatiivseks: ilma hostispetsiifiliste tööriista-ID-deta, ilma absoluutsete koduteedeta.
+4. `name` frontmatteris peab võrduma vanemkataloogi nimega.
+5. Tõsta `metadata.version` ja `CHANGELOG.md` kasutajale nähtavate muudatuste korral.
+6. Demod elavad `examples/` all, mitte kunagi `skills/` all (muidu need paigaldatakse).
 
-## License
+### Tõlgete uuendamine
+
+Inglise keel (`README.md`) on tõe allikas. Tõlked elavad `docs/i18n/README.<lang>.md`-s. Kui muudad kasutajale nähtavat dokumentatsiooni, uuenda esmalt inglise keelt, seejärel värskenda tõlkeid.
+
+## Litsents
 
 [MIT](../../LICENSE) © [alexio777](https://github.com/alexio777)
 
-## Related
+## Seotud
 
-- [Agent Skills](https://agentskills.io)
-- [skills.sh](https://skills.sh)
+- [Agent Skills spetsifikatsioon](https://agentskills.io)
+- [skills.sh](https://skills.sh) — avasta ja paigalda oskusi
 - [npx skills CLI](https://github.com/vercel-labs/skills)
-- [GitHub](https://github.com/alexio777/learn-on-the-job)
+- [See pakett GitHubis](https://github.com/alexio777/learn-on-the-job)

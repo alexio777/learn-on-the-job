@@ -1,6 +1,6 @@
-# Translations / Переводы / 翻译
+# Translations
 
-English default: [../../README.md](../../README.md)
+English source of truth: [../../README.md](../../README.md)
 
 | Language | File |
 |----------|------|
@@ -34,3 +34,4 @@ English default: [../../README.md](../../README.md)
 | Gaeilge | [README.ga.md](README.ga.md) |
 | Malti | [README.mt.md](README.mt.md) |
 
+Product/CLI tokens (`distill-skill`, `skill-audit`, `npx skills …`, flags, paths, JSON keys) stay in English in every translation.

@@ -1,10 +1,10 @@
-# Learn on the Job (Български)
+# Learn on the Job
 
 [![skills.sh](https://img.shields.io/badge/skills.sh-alexio777%2Flearn--on--the--job-0a0a0a?logo=vercel&logoColor=white)](https://skills.sh/alexio777/learn-on-the-job)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-brightgreen)](https://agentskills.io)
 
-**Languages:**
+**Езици:**
 [English](../../README.md) ·
 [中文](README.zh.md) ·
 [日本語](README.ja.md) ·
@@ -33,24 +33,31 @@
 [Latviešu](README.lv.md) ·
 [Lietuvių](README.lt.md) ·
 [Gaeilge](README.ga.md) ·
-[Malti](README.mt.md)
+[Malti](README.mt.md) ·
+[всички преводи](README.md)
 
 ---
 
-Превръща **паметта на проекта** в курирани auto-load умения — и спира гниенето.
+Умения за агенти, които превръщат **паметта на проекта в подбрани, автоматично зареждащи се умения** — и не позволяват тези умения да се развалят.
 
-Повечето системи за памет само **натрупват**. Този пакет затваря цикъла с две умения:
+Повечето системи за памет само **натрупват**. Помнят всичко: задънени улици, временни хакове, остарели заключения. Този пакет затваря цикъла с две допълващи се умения:
 
-| Skill | Role |
-|-------|------|
-| **[distill-skill](../../skills/distill-skill/SKILL.md)** | Memory → verified `SKILL.md` + provenance ledger |
-| **[skill-audit](../../skills/skill-audit/SKILL.md)** | Drift / overlap / bloat → **KEEP · REFRESH · MERGE · PRUNE** |
+| Умение | Роля |
+|--------|------|
+| **[distill-skill](../../skills/distill-skill/SKILL.md)** | Памет → проверен `SKILL.md` + регистър на произхода |
+| **[skill-audit](../../skills/skill-audit/SKILL.md)** | Отклонение / припокриване / подуване → **KEEP · REFRESH · MERGE · PRUNE** |
 
-Any [Agent Skills](https://agentskills.io) host. Install with [`npx skills`](https://github.com/vercel-labs/skills). Discover on [skills.sh](https://skills.sh).
+Работи с всеки [Agent Skills](https://agentskills.io)–съвместим хост: Claude Code, Codex, Cursor, Kimi Code, Grok Build, OpenCode, Copilot и подобни. Инсталация веднъж чрез [`npx skills`](https://github.com/vercel-labs/skills); откриване на [skills.sh](https://skills.sh).
 
-## Why this exists
+## Защо съществува
 
-Coding agents are stronger when they reuse what they learned **in your repo**. Raw memory is a poor auto-load trigger. **Learn on the Job** crystallizes verified patterns into skills and audits them so stale maps do not poison the next task.
+Кодиращите агенти стават по-умни, когато могат да преизползват наученото **в твоето хранилище**. Паметта от сесия (mem0, claude-mem, бележки) е добра за натрупване — но суровата памет е слаб сигнал за автоматично зареждане:
+
+- смесва трайни факти с еднократна отстраняване на грешки
+- остарява, когато кодът се премести
+- не учи агента *кога* да зареди знанието
+
+**Agent Skills** решават откриването и постепенното зареждане. **Learn on the Job** е липсващият мост: кристализира проверени модели в умения, после ги одитира, за да не отровят остарелите карти следващата задача.
 
 ```text
 session work → memory → distill → SKILL.md (+ ledger)
@@ -59,61 +66,64 @@ session work → memory → distill → SKILL.md (+ ledger)
                                          (KEEP / REFRESH / MERGE / PRUNE)
 ```
 
-## Who it is for
+## За кого е
 
-- Teams running agents daily on long-lived repos
-- Project memory without reusable skills
-- Maintainers who want skills that point at live files
-- Multi-agent layouts (`.agents/skills` / `.claude/skills`)
+- Екипи, които **ежедневно** пускат кодиращи агенти върху дълготрайни хранилища
+- Всеки, чийто агент вече пази проектна памет, но никога не я превръща в преизползваеми умения
+- Поддържащи, които искат умения, които **сочат към живи файлове**, а не wiki-копия, които се разминават
+- Хора, които доставят умения в мулти-агентни настройки (`.agents/skills` / `.claude/skills`)
 
-## Features
+## Възможности
 
-- Two-skill loop (distill / audit)
-- Live-file verification
-- Provenance ledger
-- Backend-agnostic memory
-- Portable, safe by default, progressive disclosure
+- **Цикъл от две умения** — учене (`distill-skill`) и забравяне на грешното (`skill-audit`)
+- **Проверка върху живи файлове** — всяко носещо твърдение се проверява спрямо текущото дърво
+- **Регистър на произхода** — евтин сигнал за отклонение (`source_of_truth` + `last_verified_git`)
+- **Памет, независима от бекенда** — mem0, claude-mem или обикновени бележки; спира чисто, ако няма източник
+- **Преносимо** — без ID-та на инструменти, специфични за хоста; работи през Agent Skills клиенти
+- **Безопасно по подразбиране** — одитът е само доклад, освен ако не подадеш `--fix`; без тихи изтривания
+- **Твърд отказ при грешно разположение** — предпочита код/конфиг/тестове пред измисляне на умение
+- **Постепенно разкриване** — стройни тела на `SKILL.md`; детайли в `references/`
 
-## Install
+## Инсталация
 
-### Recommended
+### Препоръчително
 
 ```bash
 npx skills add alexio777/learn-on-the-job
 ```
 
-### Specific skills only
+### Само определени умения
 
 ```bash
 npx skills add alexio777/learn-on-the-job --skill distill-skill --skill skill-audit
 ```
 
-### Global
+### Глобална инсталация (всички проекти)
 
 ```bash
 npx skills add alexio777/learn-on-the-job -g
 ```
 
-### Specific agents
+### Целеви конкретни агенти
 
 ```bash
 npx skills add alexio777/learn-on-the-job -a claude-code -a codex -a cursor
 ```
 
-### List only
+### Списък със съдържанието на пакета (без инсталация)
 
 ```bash
 npx skills add alexio777/learn-on-the-job --list
 ```
 
-### Use without installing
+### Еднократна употреба без инсталация
 
 ```bash
 npx skills use alexio777/learn-on-the-job@distill-skill
 npx skills use alexio777/learn-on-the-job@skill-audit
 ```
 
-### Local clone
+### От локално клониране
 
 ```bash
 git clone https://github.com/alexio777/learn-on-the-job.git
@@ -121,31 +131,55 @@ npx skills add ./learn-on-the-job --list
 npx skills add ./learn-on-the-job -g -y
 ```
 
-### Update
+### По-късна актуализация
 
 ```bash
 npx skills update distill-skill skill-audit
+# or
+npx skills update
 ```
 
-## Prerequisites
+## Предварителни изисквания
 
-| Requirement | Why |
-|-------------|-----|
-| **Git repo** | short SHAs; `git log` |
-| **Project memory** | distill input |
-| **Agent Skills host** | Claude Code, Codex, Cursor, … |
+| Изискване | Защо |
+|-----------|------|
+| **Git хранилище** | Регистърът пази кратки SHA; отклонението ползва `git log` |
+| **Проектна памет** | Нещо, което distill да чете (виж по-долу) |
+| **Хост Agent Skills** | Claude Code, Codex, Cursor, Kimi, Grok, OpenCode, … |
 
-**Memory backends:** 1) mem0 2) claude-mem 3) notes. If none, `distill-skill` stops cleanly. (Български)
+### Бекендове за памет (първият наличен печели)
 
-## Quickstart
+1. **mem0** (или подобен MCP/API за проектна памет) — филтрирай към това хранилище
+2. **claude-mem** / локално хранилище за наблюдения
+3. **Бележки във файловата система** — `MEMORY.md`, `docs/memory/`, транскрипти на сесии, към които сочиш
 
-1. Work a few sessions with memory on.
-2. **distill-skill**: “Distill a skill for how we deploy.”
-3. Review `.agents/skills/<name>/SKILL.md` and commit.
-4. **skill-audit**: “Audit repo skills for rot.”
-5. `skill-audit --fix` · 6. `distill-skill <name>`
+Ако нищо не дава памети в обхвата на проекта, `distill-skill` **спира чисто** и докладва какво е търсил. Никога не измисля памети.
 
-## How the loop works
+## Бърз старт
+
+1. Работи няколко сесии в хранилище с включена памет (или постави бележки от сесия).
+2. Помоли агента да пусне **distill-skill**:
+
+   > Дестилирай умение за това как деплойваме това приложение.
+
+   Или пакетен режим (без тема):
+
+   > Пусни distill-skill в пакетен режим за всеки плътен клъстер памет.
+
+3. Прегледай предложения `.agents/skills/<name>/SKILL.md` и записа в регистъра. Commit-ни, когато си доволен.
+4. След повече работа пусни **skill-audit**:
+
+   > Одитирай уменията на хранилището за разваляне.
+
+5. Само за механичен lint:
+
+   > skill-audit --fix
+
+6. За освежаване на съдържанието пусни отпечатаните следващи стъпки:
+
+   > distill-skill deploy-wrangler
+
+## Как работи цикълът
 
 ```text
   session work
@@ -163,53 +197,73 @@ npx skills update distill-skill skill-audit
                     REFRESH ──► distill-skill again
 ```
 
-### Hard rules
+### Твърди правила (и двете умения)
 
-1. Memory is raw; skills are curated.
-2. Verify against live files.
-3. Audit detects; distill re-verifies.
-4. Prefer code/config/tests first.
-5. No silent commits.
+1. **Паметта е сурова; уменията са подбрани.** Никога не изсипвай паметта дословно.
+2. **Проверявай спрямо живи файлове.** Непроверените твърдения стават уговорки, не твърдения.
+3. **Одитът открива; distill пре-проверява.** Одитът не пренаписва тихо телата на уменията.
+4. **Твърд отказ при разположение.** Предпочитай код/конфиг/тестове пред измислено умение.
+5. **Човешка врата за преглед.** Не commit-вай тихо дестилирани умения.
 
-## Skill reference
+## Справка за уменията
 
 ### distill-skill
 
-**When: crystallize memory into auto-loading skills.**
+**Кога да ползваш:** кристализирай памет в автоматично зареждащи се умения; преминаване learn-on-the-job; превърни повтарящи се модели в `SKILL.md`.
 
-| Mode | Input | Behavior |
-|------|-------|----------|
-| Single | topic / name | one skill |
-| Batch | empty topic | every dense cluster (>5 → plan first) |
+| Режим | Вход | Поведение |
+|-------|------|-----------|
+| Единичен | Тема или име на умение | Дестилира едно умение |
+| Пакетен | Празна тема | Всеки плътен клъстер (ако >5 умения, първо план) |
 
-**Pipeline:** memory → cluster → dedup → verify → write → ledger → gate → report.
+**Конвейер:** намери памет → клъстерирай → дедуплицирай/етикетирай (NEW/UPDATE/SKIP/PRUNE) → изтегли и маркирай → провери наживо → запиши → регистър → врата keep-iff-improves → доклад.
 
-Writes `.agents/skills/` (or `.claude/skills/`). **One tree per repo.**
+**Етикети:**
 
-[SKILL.md](../../skills/distill-skill/SKILL.md).
+| Етикет | Действие |
+|--------|----------|
+| NEW | Създай `SKILL.md` |
+| UPDATE | Компактно пренаписване (никога append / никога „Recent updates“) |
+| SKIP | Остави недокоснато |
+| PRUNE | Предложи изтриване (без тих `rm`) |
+
+**Записва:**
+
+```text
+.agents/skills/<name>/SKILL.md          # preferred cross-agent default
+.agents/distill-skill-ledger.json
+```
+
+Ако хранилището вече ползва `.claude/skills/`, се ползва това дърво + съответният път до регистъра. **Едно дърво на хранилище — без двойно писане.**
+
+Подробности: [skills/distill-skill/SKILL.md](../../skills/distill-skill/SKILL.md) и `references/`.
 
 ### skill-audit
 
-**When: audit rot KEEP/REFRESH/MERGE/PRUNE.**
+**Кога да ползваш:** одитирай / освежи / отрежи умения; провери разваляне; класифицирай KEEP/REFRESH/MERGE/PRUNE.
 
-| Flag | Meaning |
-|------|---------|
-| `--report-only` | never write (default multi) |
-| `--fix` | mechanical lint + confirmed PRUNEs only |
-| `--changed-since <ref>` | only skills whose sources changed since `<ref>` |
+| Флаг | Значение |
+|------|----------|
+| `--report-only` | Никога не пише (подразбиране при много умения) |
+| `--fix` | Само механичен lint + стесняване на описания + потвърдени PRUNE |
+| `--changed-since <ref>` | Само умения, чиито източници са се променили от `<ref>` |
 
-| Label | Meaning | Next |
-|-------|---------|------|
-| KEEP | sources clean | — |
-| REFRESH | drift / stale | `distill-skill <name>` |
-| MERGE | overlap | user picks owner |
-| PRUNE | subject gone | confirm delete + ledger |
+**Основни етикети:**
 
-[SKILL.md](../../skills/skill-audit/SKILL.md).
+| Етикет | Значение | Пренаписване на съдържание |
+|--------|----------|----------------------------|
+| KEEP | Източниците са чисти, тригерът е ясен | — |
+| REFRESH | Отклонение или остарели твърдения | Пусни `distill-skill <name>` |
+| MERGE | Припокриване върху едни и същи източници | Потребителят избира собственик |
+| PRUNE | Предметът е изчезнал | Потвърди изтриване + махни от регистъра |
 
-## Provenance ledger
+**Странични флагове** (никога не заместват основния етикет): `prime?`, `untested-gate?`, опционални флагове за употреба `never-loaded` / `hot-but-flagged`.
 
-Sidecar (not under `skills/`):
+Подробности: [skills/skill-audit/SKILL.md](../../skills/skill-audit/SKILL.md).
+
+## Регистър на произхода (provenance ledger)
+
+Страничен файл (никога под `skills/`, за да не се зарежда автоматично):
 
 ```json
 {
@@ -221,80 +275,128 @@ Sidecar (not under `skills/`):
 }
 ```
 
-Fields: `source_of_truth`, `last_verified_git`, `source_memory_ids`, optional `behavior_tested`.
+| Поле | Предназначение |
+|------|----------------|
+| `source_of_truth` | Живите файлове, които умението картографира — евтин сигнал за отклонение |
+| `last_verified_git` | Кратък SHA, когато твърденията са били потвърдени за последно |
+| `source_memory_ids` | Произход обратно към паметта |
+| `behavior_tested` | Опционален RED/GREEN резултат за дисциплинарни умения |
 
-[schema](../../skills/distill-skill/references/ledger-schema.md) · [example](../../examples/sample-ledger.json)
+Пълна схема: [skills/distill-skill/references/ledger-schema.md](../../skills/distill-skill/references/ledger-schema.md).  
+Пример: [examples/sample-ledger.json](../../examples/sample-ledger.json).
 
-## What a good distilled skill looks like
+## Как изглежда добро дестилирано умение
 
-- description = precise trigger
-- body = map + steps + gotchas
-- target 40–90 lines
+- **Description** = точен тригер за автоматично зареждане (задачи, файлове, глаголи) — не изхвърляне на работен поток
+- **Тяло** = карта + стъпки + капани; предпочитай връзки към живи файлове пред копирано съдържание
+- **Бюджет редове** = цел 40–90; предупреждение над 120; разделяй около ~160
+- **Карта срещу дисциплина** = картите на факти се нуждаят от жива проверка; правилата-врати могат да ползват опционален RED/GREEN
 
-[template](../../skills/distill-skill/assets/skill-template.md)
+Шаблон: [skills/distill-skill/assets/skill-template.md](../../skills/distill-skill/assets/skill-template.md).  
+Пример: [examples/sample-skill/SKILL.md](../../examples/sample-skill/SKILL.md).
 
-## Package layout
+## Структура на пакета
 
 ```text
 skills/
-  distill-skill/   SKILL.md + assets/ + references/
-  skill-audit/     SKILL.md + references/
+  distill-skill/
+    SKILL.md
+    assets/skill-template.md
+    references/
+      memory-backends.md
+      skill-shape.md
+      ledger-schema.md
+      behavioral-gate.md
+  skill-audit/
+    SKILL.md
+    references/
+      labels.md
+      report-format.md
 examples/
-docs/i18n/         README.<lang>.md
+  sample-ledger.json
+  sample-skill/SKILL.md
+docs/i18n/
+  README.<lang>.md          # translations of this document
 ```
 
-## Host compatibility
+## Съвместимост с хостове
 
-| Host examples | Typical path |
-|---------------|--------------|
+| Примери за хостове | Типичен път за проектни умения |
+|--------------------|--------------------------------|
 | Amp, Cursor, Codex, Gemini CLI, Kimi, Cline, … | `.agents/skills/` |
 | Claude Code | `.claude/skills/` |
-| Global | `~/.agents/skills/`, `~/.claude/skills/` |
+| Глобални потребителски умения | `~/.agents/skills/`, `~/.claude/skills/`, … |
 
-## Safety and privacy
+`npx skills add` инсталира в избраните от теб агенти. Distill **записва** локални за проекта умения, за да могат да се commit-ват и споделят с екипа.
 
-- Non-destructive by default
-- Never edits global skills
-- No deletes without confirmation
-- No silent commits
-- No secrets in skills
+## Сигурност и поверителност
 
-## FAQ
+- **Недеструктивно по подразбиране** — skill-audit е само доклад, освен ако няма `--fix`
+- **Никога не редактира глобалните потребителски умения** — само докладва припокриване
+- **Никога не изтрива директории с умения без потвърждение**
+- **Без тихи commit-и** — човешка врата за преглед върху изхода на distill
+- **Паметта остава твоя** — пакетът носи само инструкции; не звъни вкъщи
+- **Поведенческият RED/GREEN** е опционален, когато хостът няма подагенти (маркирано `untested-gate?`)
 
-**mem0 required?** No.
+Не слагай тайни в дестилираните умения. Предпочитай указатели към *имена* на env променливи, не стойности.
 
-**Overwrite skills?** Only chosen UPDATEs.
+## Често задавани въпроси
 
-**Where to put skills?** Prefer `.agents/skills/`.
+**Трябва ли ми mem0?**  
+Не. Всяка повърхност за памет работи, включително бележки, които поставяш. Без източник на памет distill спира с ясно съобщение.
 
-**Why is stale worse?** Auto-load injects a wrong map.
+**Ще презапише ли съществуващите ми умения?**  
+Само тези, които избереш за UPDATE по време на distill. Одитът никога не пренаписва тела; REFRESH винаги минава обратно през distill.
 
-**Only one skill?** Yes, weaker loop.
+**Къде трябва да живеят уменията?**  
+Предпочитай `.agents/skills/` за мулти-агентни хранилища. Остани последователен с дървото, което екипът вече ползва.
 
-**Official affiliation?** No.
+**Защо остарялото умение е по-лошо от никакво?**  
+Автоматичното зареждане вкарва грешна карта в контекста на агента при съвпадащи задачи. skill-audit съществува, за да хване това.
 
-## Development
+**Мога ли да ползвам само едно от двете умения?**  
+Да, но цикълът е по-слаб. Distill без одит натрупва разваляне; одит без distill няма качествено съдържание за поддръжка.
+
+**Свързано ли е с Anthropic / Vercel / OpenAI?**  
+Не. Следва отворения формат [Agent Skills](https://agentskills.io) и се инсталира чрез общностния CLI `npx skills`.
+
+## Разработка
 
 ```bash
 git clone https://github.com/alexio777/learn-on-the-job.git
 cd learn-on-the-job
+
+# Discover skills in this package
 npx skills add ./ --list
+
+# Local smoke install
 npx skills add ./ --skill distill-skill --skill skill-audit -g -y
+
+# CI-style frontmatter checks run on push (see .github/workflows/)
 ```
 
-### Guidelines
+Бележки за сътрудници: [AGENTS.md](../../AGENTS.md). Дневник на промените: [CHANGELOG.md](../../CHANGELOG.md).
 
-1. Lean SKILL.md 2. description=triggers only 3. portable 4. name=directory 5. version/CHANGELOG 6. demos in examples/
+### Насоки за редактиране
 
-English (`README.md`) is the source of truth for translations.
+1. Дръж всеки `skills/*/SKILL.md` строен; слагай дълбочината в `references/`.
+2. Описанията са **само тригери** — без изхвърляне на работен поток във frontmatter.
+3. Остани преносим: без ID-та на инструменти на хоста, без абсолютни home пътища.
+4. `name` във frontmatter трябва да е равен на името на родителската директория.
+5. Вдигай `metadata.version` и обновявай `CHANGELOG.md` при видими за потребителя промени.
+6. Демото живее под `examples/`, никога под `skills/` (иначе се инсталира).
 
-## License
+### Обновяване на преводите
+
+Английският (`README.md`) е източникът на истина. Преводите живеят в `docs/i18n/README.<lang>.md`. Когато променяш видима за потребителя документация, първо обнови английския, после преводите.
+
+## Лиценз
 
 [MIT](../../LICENSE) © [alexio777](https://github.com/alexio777)
 
-## Related
+## Свързано
 
-- [Agent Skills](https://agentskills.io)
-- [skills.sh](https://skills.sh)
+- [Спецификация Agent Skills](https://agentskills.io)
+- [skills.sh](https://skills.sh) — открий и инсталирай умения
 - [npx skills CLI](https://github.com/vercel-labs/skills)
-- [GitHub](https://github.com/alexio777/learn-on-the-job)
+- [Този пакет в GitHub](https://github.com/alexio777/learn-on-the-job)

@@ -1,10 +1,10 @@
-# Learn on the Job (Svenska)
+# Learn on the Job
 
 [![skills.sh](https://img.shields.io/badge/skills.sh-alexio777%2Flearn--on--the--job-0a0a0a?logo=vercel&logoColor=white)](https://skills.sh/alexio777/learn-on-the-job)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-brightgreen)](https://agentskills.io)
 
-**Languages:**
+**Språk:**
 [English](../../README.md) ·
 [中文](README.zh.md) ·
 [日本語](README.ja.md) ·
@@ -33,24 +33,31 @@
 [Latviešu](README.lv.md) ·
 [Lietuvių](README.lt.md) ·
 [Gaeilge](README.ga.md) ·
-[Malti](README.mt.md)
+[Malti](README.mt.md) ·
+[alla översättningar](README.md)
 
 ---
 
-Gör **projektminne** till kurerade auto-load skills — och förhindrar ruttnande.
+Agent-skills som förvandlar **projektminne** till kuraterade, automatiskt inlästa skills — och hindrar dem från att ruttna.
 
-De flesta minnessystem **ackumulerar bara**. Det här paketet stänger loopen med två skills:
+De flesta minnessystem **ackumulerar** bara. De kommer ihåg allt: återvändsgränder, tillfälliga hack, föråldrade slutsatser. Det här paketet stänger loopen med två kompletterande skills:
 
-| Skill | Role |
+| Skill | Roll |
 |-------|------|
-| **[distill-skill](../../skills/distill-skill/SKILL.md)** | Memory → verified `SKILL.md` + provenance ledger |
-| **[skill-audit](../../skills/skill-audit/SKILL.md)** | Drift / overlap / bloat → **KEEP · REFRESH · MERGE · PRUNE** |
+| **[distill-skill](../../skills/distill-skill/SKILL.md)** | Minne → verifierad `SKILL.md` + provenance-ledger |
+| **[skill-audit](../../skills/skill-audit/SKILL.md)** | Drift / överlapp / uppblåsthet → **KEEP · REFRESH · MERGE · PRUNE** |
 
-Any [Agent Skills](https://agentskills.io) host. Install with [`npx skills`](https://github.com/vercel-labs/skills). Discover on [skills.sh](https://skills.sh).
+Fungerar med vilken [Agent Skills](https://agentskills.io)-kompatibel värd som helst: Claude Code, Codex, Cursor, Kimi Code, Grok Build, OpenCode, Copilot och liknande. Installera en gång via [`npx skills`](https://github.com/vercel-labs/skills); upptäck på [skills.sh](https://skills.sh).
 
-## Why this exists
+## Varför det finns
 
-Coding agents are stronger when they reuse what they learned **in your repo**. Raw memory is a poor auto-load trigger. **Learn on the Job** crystallizes verified patterns into skills and audits them so stale maps do not poison the next task.
+Kodningsagenter blir starkare när de kan återanvända det de lärt sig **i ert repo**. Sessionsminne (mem0, claude-mem, anteckningar) är bra för ackumulering — men rått minne är en dålig auto-load-trigger:
+
+- det blandar hållbara fakta med engångsfelsökning
+- det blir inaktuellt när koden flyttar sig
+- det lär inte agenten *när* den ska ladda kunskapen
+
+**Agent Skills** löser upptäckt och progressiv inläsning. **Learn on the Job** är den saknade bron: kristallisera verifierade mönster till skills och auditera dem så att inaktuella kartor inte förgiftar nästa uppgift.
 
 ```text
 session work → memory → distill → SKILL.md (+ ledger)
@@ -59,61 +66,64 @@ session work → memory → distill → SKILL.md (+ ledger)
                                          (KEEP / REFRESH / MERGE / PRUNE)
 ```
 
-## Who it is for
+## Vem det är till för
 
-- Teams running agents daily on long-lived repos
-- Project memory without reusable skills
-- Maintainers who want skills that point at live files
-- Multi-agent layouts (`.agents/skills` / `.claude/skills`)
+- Team som kör kodningsagenter **dagligen** på långlivade repos
+- Alla vars agent redan sparar projektminne men aldrig gör det till återanvändbara skills
+- Underhållare som vill ha skills som **pekar på live-filer**, inte wiki-kopior som driver
+- De som levererar skills till multi-agent-upplägg (`.agents/skills` / `.claude/skills`)
 
-## Features
+## Funktioner
 
-- Two-skill loop (distill / audit)
-- Live-file verification
-- Provenance ledger
-- Backend-agnostic memory
-- Portable, safe by default, progressive disclosure
+- **Två-skills-loop** — lär dig (`distill-skill`) och glöm det som är fel (`skill-audit`)
+- **Verifiering mot live-filer** — varje bärande påstående kontrolleras mot det aktuella trädet
+- **Provenance-ledger** — billig driftsignal (`source_of_truth` + `last_verified_git`)
+- **Backend-oberoende minne** — mem0, claude-mem eller enkla anteckningar; stannar säkert om inget finns
+- **Portabel** — inga värdbundna verktygs-id:n; fungerar över Agent Skills-klienter
+- **Säker som standard** — audit är bara rapport om du inte skickar `--fix`; inga tysta raderingar
+- **Hård placeringsvägran** — föredrar kod/config/tester framför att hitta på en skill
+- **Progressiv avslöjning** — smala `SKILL.md`-kroppar; detaljer i `references/`
 
-## Install
+## Installation
 
-### Recommended
+### Rekommenderat
 
 ```bash
 npx skills add alexio777/learn-on-the-job
 ```
 
-### Specific skills only
+### Endast specifika skills
 
 ```bash
 npx skills add alexio777/learn-on-the-job --skill distill-skill --skill skill-audit
 ```
 
-### Global
+### Installera globalt (alla projekt)
 
 ```bash
 npx skills add alexio777/learn-on-the-job -g
 ```
 
-### Specific agents
+### Rikta in specifika agenter
 
 ```bash
 npx skills add alexio777/learn-on-the-job -a claude-code -a codex -a cursor
 ```
 
-### List only
+### Lista paketets innehåll (utan installation)
 
 ```bash
 npx skills add alexio777/learn-on-the-job --list
 ```
 
-### Use without installing
+### Engångsanvändning utan installation
 
 ```bash
 npx skills use alexio777/learn-on-the-job@distill-skill
 npx skills use alexio777/learn-on-the-job@skill-audit
 ```
 
-### Local clone
+### Från en lokal checkout
 
 ```bash
 git clone https://github.com/alexio777/learn-on-the-job.git
@@ -121,31 +131,55 @@ npx skills add ./learn-on-the-job --list
 npx skills add ./learn-on-the-job -g -y
 ```
 
-### Update
+### Uppdatera senare
 
 ```bash
 npx skills update distill-skill skill-audit
+# or
+npx skills update
 ```
 
-## Prerequisites
+## Förutsättningar
 
-| Requirement | Why |
-|-------------|-----|
-| **Git repo** | short SHAs; `git log` |
-| **Project memory** | distill input |
-| **Agent Skills host** | Claude Code, Codex, Cursor, … |
+| Krav | Varför |
+|------|--------|
+| **Git-repository** | Ledger lagrar korta SHA:er; drift använder `git log` |
+| **Projektminne** | Något för distill att läsa (se nedan) |
+| **Agent Skills-värd** | Claude Code, Codex, Cursor, Kimi, Grok, OpenCode, … |
 
-**Memory backends:** 1) mem0 2) claude-mem 3) notes. If none, `distill-skill` stops cleanly. (Svenska)
+### Minnesbackends (första tillgängliga vinner)
 
-## Quickstart
+1. **mem0** (eller liknande projektminnes-MCP/API) — filtrera till det här repot
+2. **claude-mem** / lokal observationslagring
+3. **Filsystemanteckningar** — `MEMORY.md`, `docs/memory/`, sessionstranskript du pekar på
 
-1. Work a few sessions with memory on.
-2. **distill-skill**: “Distill a skill for how we deploy.”
-3. Review `.agents/skills/<name>/SKILL.md` and commit.
-4. **skill-audit**: “Audit repo skills for rot.”
-5. `skill-audit --fix` · 6. `distill-skill <name>`
+Om inget ger projekt-scoped minnen **stannar** `distill-skill` rent och rapporterar vad det letade efter. Det hittar aldrig på minnen.
 
-## How the loop works
+## Snabbstart
+
+1. Arbeta i ett repo i några sessioner med minne på (eller klistra in sessionsanteckningar).
+2. Be agenten köra **distill-skill**:
+
+   > Destillera en skill för hur vi deployar den här appen.
+
+   Eller batchläge (inget ämne):
+
+   > Kör distill-skill i batchläge för varje tät minneskluster.
+
+3. Granska den föreslagna `.agents/skills/<name>/SKILL.md` och ledger-posten. Committa när du är nöjd.
+4. Efter mer arbete, kör **skill-audit**:
+
+   > Auditera våra repo-skills för röta.
+
+5. Endast mekanisk lint:
+
+   > skill-audit --fix
+
+6. För innehållsuppdatering, kör de utskrivna uppföljningarna:
+
+   > distill-skill deploy-wrangler
+
+## Hur loopen fungerar
 
 ```text
   session work
@@ -163,53 +197,73 @@ npx skills update distill-skill skill-audit
                     REFRESH ──► distill-skill again
 ```
 
-### Hard rules
+### Hårda regler (båda skills)
 
-1. Memory is raw; skills are curated.
-2. Verify against live files.
-3. Audit detects; distill re-verifies.
-4. Prefer code/config/tests first.
-5. No silent commits.
+1. **Minne är rått; skills är kuraterade.** Dumpa aldrig minne ordagrant.
+2. **Verifiera mot live-filer.** Overifierade påståenden blir reservationer, inte assertioner.
+3. **Audit upptäcker; distill omverifierar.** Audit skriver inte om skill-kroppar i tysthet.
+4. **Hård placeringsvägran.** Föredra kod/config/tester framför att hitta på en skill.
+5. **Mänsklig granskningsgrind.** Silent-committa inte destillerade skills.
 
-## Skill reference
+## Skillreferens
 
 ### distill-skill
 
-**When: crystallize memory into auto-loading skills.**
+**När:** kristallisera minne till auto-laddande skills; learn-on-the-job-pass; gör upprepade mönster till `SKILL.md`.
 
-| Mode | Input | Behavior |
-|------|-------|----------|
-| Single | topic / name | one skill |
-| Batch | empty topic | every dense cluster (>5 → plan first) |
+| Läge | Indata | Beteende |
+|------|--------|----------|
+| Enskild | ämne eller skill-namn | destillerar en skill |
+| Batch | tomt ämne | varje tät kluster (tak: planera först om >5 skills) |
 
-**Pipeline:** memory → cluster → dedup → verify → write → ledger → gate → report.
+**Pipeline:** hitta minne → klustra → dedup/etikett (NEW/UPDATE/SKIP/PRUNE) → hämta & tagga → verifiera live → skriv → ledger → keep-iff-improves-grind → rapport.
 
-Writes `.agents/skills/` (or `.claude/skills/`). **One tree per repo.**
+**Etiketter:**
 
-[SKILL.md](../../skills/distill-skill/SKILL.md).
+| Etikett | Åtgärd |
+|---------|--------|
+| NEW | Skapa `SKILL.md` |
+| UPDATE | Kompakt omskrivning (aldrig append / aldrig «Recent updates») |
+| SKIP | Lämna orörd |
+| PRUNE | Föreslå radering (ingen tyst `rm`) |
+
+**Skriver:**
+
+```text
+.agents/skills/<name>/SKILL.md          # preferred cross-agent default
+.agents/distill-skill-ledger.json
+```
+
+Om repot redan använder `.claude/skills/` används det trädet + matchande ledger-sökväg i stället. **Ett träd per repo — ingen dual-write.**
+
+Detaljer: [skills/distill-skill/SKILL.md](../../skills/distill-skill/SKILL.md) och dess `references/`.
 
 ### skill-audit
 
-**When: audit rot KEEP/REFRESH/MERGE/PRUNE.**
+**När:** auditera / uppdatera / beskära skills; kolla röta; klassificera KEEP/REFRESH/MERGE/PRUNE.
 
-| Flag | Meaning |
-|------|---------|
-| `--report-only` | never write (default multi) |
-| `--fix` | mechanical lint + confirmed PRUNEs only |
-| `--changed-since <ref>` | only skills whose sources changed since `<ref>` |
+| Flagga | Betydelse |
+|--------|-----------|
+| `--report-only` | Skriver aldrig (standard för multi-skill-körningar) |
+| `--fix` | Mekanisk lint + description-stramning + endast bekräftade PRUNE |
+| `--changed-since <ref>` | Endast skills vars källor ändrats sedan `<ref>` |
 
-| Label | Meaning | Next |
-|-------|---------|------|
-| KEEP | sources clean | — |
-| REFRESH | drift / stale | `distill-skill <name>` |
-| MERGE | overlap | user picks owner |
-| PRUNE | subject gone | confirm delete + ledger |
+**Primära etiketter:**
 
-[SKILL.md](../../skills/skill-audit/SKILL.md).
+| Etikett | Betydelse | Innehållsomskrivning |
+|---------|-----------|----------------------|
+| KEEP | Källor rena, trigger skarp | — |
+| REFRESH | Drift eller inaktuella påståenden | Kör `distill-skill <name>` |
+| MERGE | Överlapp på samma källor | Användaren väljer ägare |
+| PRUNE | Ämnet är borta | Bekräfta radering + ledger-drop |
 
-## Provenance ledger
+**Sidflaggor** (ersätter aldrig den primära etiketten): `prime?`, `untested-gate?`, valfria användningsflaggor `never-loaded` / `hot-but-flagged`.
 
-Sidecar (not under `skills/`):
+Detaljer: [skills/skill-audit/SKILL.md](../../skills/skill-audit/SKILL.md).
+
+## Provenance-ledger
+
+Sidofil (aldrig under `skills/`, så den auto-laddas aldrig):
 
 ```json
 {
@@ -221,80 +275,128 @@ Sidecar (not under `skills/`):
 }
 ```
 
-Fields: `source_of_truth`, `last_verified_git`, `source_memory_ids`, optional `behavior_tested`.
+| Fält | Syfte |
+|------|-------|
+| `source_of_truth` | Live-filer som skillen mappar — billig driftsignal |
+| `last_verified_git` | Kort SHA när påståenden senast bekräftades |
+| `source_memory_ids` | Provenance tillbaka till minne |
+| `behavior_tested` | Valfritt RED/GREEN-utfall för disciplin-skills |
 
-[schema](../../skills/distill-skill/references/ledger-schema.md) · [example](../../examples/sample-ledger.json)
+Fullt schema: [skills/distill-skill/references/ledger-schema.md](../../skills/distill-skill/references/ledger-schema.md).  
+Exempel: [examples/sample-ledger.json](../../examples/sample-ledger.json).
 
-## What a good distilled skill looks like
+## Så ser en bra destillerad skill ut
 
-- description = precise trigger
-- body = map + steps + gotchas
-- target 40–90 lines
+- **Description** = precis auto-load-trigger (uppgifter, filer, verb) — inte en workflow-dump
+- **Kropp** = karta + steg + fallgropar; föredra länkar till live-filer framför kopierat innehåll
+- **Radbudget** = mål 40–90 rader; varning efter 120; dela efter ~160
+- **Karta vs disciplin** = faktakartor behöver live-verifiering; grindregler kan använda valfri RED/GREEN
 
-[template](../../skills/distill-skill/assets/skill-template.md)
+Mall: [skills/distill-skill/assets/skill-template.md](../../skills/distill-skill/assets/skill-template.md).  
+Exempel: [examples/sample-skill/SKILL.md](../../examples/sample-skill/SKILL.md).
 
-## Package layout
+## Paketlayout
 
 ```text
 skills/
-  distill-skill/   SKILL.md + assets/ + references/
-  skill-audit/     SKILL.md + references/
+  distill-skill/
+    SKILL.md
+    assets/skill-template.md
+    references/
+      memory-backends.md
+      skill-shape.md
+      ledger-schema.md
+      behavioral-gate.md
+  skill-audit/
+    SKILL.md
+    references/
+      labels.md
+      report-format.md
 examples/
-docs/i18n/         README.<lang>.md
+  sample-ledger.json
+  sample-skill/SKILL.md
+docs/i18n/
+  README.<lang>.md          # translations of this document
 ```
 
-## Host compatibility
+## Värdkompatibilitet
 
-| Host examples | Typical path |
-|---------------|--------------|
+| Värdexempel | Typisk projekt-skill-sökväg |
+|-------------|-----------------------------|
 | Amp, Cursor, Codex, Gemini CLI, Kimi, Cline, … | `.agents/skills/` |
 | Claude Code | `.claude/skills/` |
-| Global | `~/.agents/skills/`, `~/.claude/skills/` |
+| Globala användarskills | `~/.agents/skills/`, `~/.claude/skills/`, … |
 
-## Safety and privacy
+`npx skills add` installerar i de agenter du väljer. Distill **skriver** projektlokala skills så att de kan committas och delas med teamet.
 
-- Non-destructive by default
-- Never edits global skills
-- No deletes without confirmation
-- No silent commits
-- No secrets in skills
+## Säkerhet och integritet
 
-## FAQ
+- **Icke-destruktiv som standard** — skill-audit är bara rapport om inte `--fix`
+- **Redigerar aldrig användar-globala skills** — rapporterar bara överlapp
+- **Raderar aldrig skill-kataloger utan bekräftelse**
+- **Inga tysta commits** — mänsklig granskningsgrind på distill-utdata
+- **Minnet förblir ert** — paketet levererar bara instruktioner; det ringer inte hem
+- **Beteendemässig RED/GREEN** är valfri när värden saknar subagenter (flagga `untested-gate?`)
 
-**mem0 required?** No.
+Lägg inte hemligheter i destillerade skills. Föredra pekare till env-var-*namn*, inte värden.
 
-**Overwrite skills?** Only chosen UPDATEs.
+## Vanliga frågor
 
-**Where to put skills?** Prefer `.agents/skills/`.
+**Behöver jag mem0?**  
+Nej. Vilken minnesyta som helst fungerar, inklusive anteckningar du klistrar in. Utan minneskälla stannar distill med ett tydligt meddelande.
 
-**Why is stale worse?** Auto-load injects a wrong map.
+**Kommer detta att skriva över mina befintliga skills?**  
+Bara skills du väljer för UPDATE under distill. Audit skriver aldrig om kroppar; REFRESH går alltid tillbaka via distill.
 
-**Only one skill?** Yes, weaker loop.
+**Var bör skills ligga?**  
+Föredra `.agents/skills/` för multi-agent-repos. Håll er till det träd teamet redan använder.
 
-**Official affiliation?** No.
+**Varför är en inaktuell skill värre än ingen?**  
+Auto-load injicerar en fel karta i agentens kontext på matchande uppgifter. skill-audit finns för att fånga det.
 
-## Development
+**Kan jag använda bara en av de två skills?**  
+Ja, men loopen blir svagare. Distill utan audit ackumulerar röta; audit utan distill har inget högkvalitativt att underhålla.
+
+**Är detta knutet till Anthropic / Vercel / OpenAI?**  
+Nej. Det följer det öppna [Agent Skills](https://agentskills.io)-formatet och installeras via community-CLI:t `npx skills`.
+
+## Utveckling
 
 ```bash
 git clone https://github.com/alexio777/learn-on-the-job.git
 cd learn-on-the-job
+
+# Discover skills in this package
 npx skills add ./ --list
+
+# Local smoke install
 npx skills add ./ --skill distill-skill --skill skill-audit -g -y
+
+# CI-style frontmatter checks run on push (see .github/workflows/)
 ```
 
-### Guidelines
+Bidragsanteckningar: [AGENTS.md](../../AGENTS.md). Ändringslogg: [CHANGELOG.md](../../CHANGELOG.md).
 
-1. Lean SKILL.md 2. description=triggers only 3. portable 4. name=directory 5. version/CHANGELOG 6. demos in examples/
+### Redigeringsriktlinjer
 
-English (`README.md`) is the source of truth for translations.
+1. Håll varje `skills/*/SKILL.md` smal; lägg djup i `references/`.
+2. Descriptions är **bara triggers** — inga workflow-dumpar i frontmatter.
+3. Håll er portabla: inga värdspecifika verktygs-id:n, inga absoluta home-sökvägar.
+4. `name` i frontmatter måste vara lika med det överordnade katalognamnet.
+5. Bumpa `metadata.version` och `CHANGELOG.md` vid användarvända ändringar.
+6. Demoinnehåll ligger under `examples/`, aldrig under `skills/` (annars installeras det).
 
-## License
+### Uppdatering av översättningar
+
+Engelska (`README.md`) är sanningens källa. Översättningar ligger i `docs/i18n/README.<lang>.md`. När du ändrar användarvänd dokumentation, uppdatera engelska först och fräscha sedan upp översättningarna.
+
+## Licens
 
 [MIT](../../LICENSE) © [alexio777](https://github.com/alexio777)
 
-## Related
+## Relaterat
 
-- [Agent Skills](https://agentskills.io)
-- [skills.sh](https://skills.sh)
+- [Agent Skills-specifikation](https://agentskills.io)
+- [skills.sh](https://skills.sh) — upptäck och installera skills
 - [npx skills CLI](https://github.com/vercel-labs/skills)
-- [GitHub](https://github.com/alexio777/learn-on-the-job)
+- [Det här paketet på GitHub](https://github.com/alexio777/learn-on-the-job)
