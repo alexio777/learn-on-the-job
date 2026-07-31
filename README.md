@@ -4,36 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-brightgreen)](https://agentskills.io)
 
-**Languages:**
-[English](README.md) ·
-[中文](docs/i18n/README.zh.md) ·
-[日本語](docs/i18n/README.ja.md) ·
-[한국어](docs/i18n/README.ko.md) ·
-[العربية](docs/i18n/README.ar.md) ·
-[Русский](docs/i18n/README.ru.md) ·
-[Deutsch](docs/i18n/README.de.md) ·
-[Français](docs/i18n/README.fr.md) ·
-[Español](docs/i18n/README.es.md) ·
-[Italiano](docs/i18n/README.it.md) ·
-[Português](docs/i18n/README.pt.md) ·
-[Nederlands](docs/i18n/README.nl.md) ·
-[Polski](docs/i18n/README.pl.md) ·
-[Čeština](docs/i18n/README.cs.md) ·
-[Slovenčina](docs/i18n/README.sk.md) ·
-[Slovenščina](docs/i18n/README.sl.md) ·
-[Magyar](docs/i18n/README.hu.md) ·
-[Română](docs/i18n/README.ro.md) ·
-[Български](docs/i18n/README.bg.md) ·
-[Hrvatski](docs/i18n/README.hr.md) ·
-[Ελληνικά](docs/i18n/README.el.md) ·
-[Dansk](docs/i18n/README.da.md) ·
-[Svenska](docs/i18n/README.sv.md) ·
-[Suomi](docs/i18n/README.fi.md) ·
-[Eesti](docs/i18n/README.et.md) ·
-[Latviešu](docs/i18n/README.lv.md) ·
-[Lietuvių](docs/i18n/README.lt.md) ·
-[Gaeilge](docs/i18n/README.ga.md) ·
-[Malti](docs/i18n/README.mt.md)
+**Languages:** [English](README.md) · [中文](docs/i18n/README.zh.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [العربية](docs/i18n/README.ar.md) · [Русский](docs/i18n/README.ru.md) · [Deutsch](docs/i18n/README.de.md) · [Français](docs/i18n/README.fr.md) · [Español](docs/i18n/README.es.md) · [Italiano](docs/i18n/README.it.md) · [Português](docs/i18n/README.pt.md) · [Nederlands](docs/i18n/README.nl.md) · [Polski](docs/i18n/README.pl.md) · [Čeština](docs/i18n/README.cs.md) · [Slovenčina](docs/i18n/README.sk.md) · [Slovenščina](docs/i18n/README.sl.md) · [Magyar](docs/i18n/README.hu.md) · [Română](docs/i18n/README.ro.md) · [Български](docs/i18n/README.bg.md) · [Hrvatski](docs/i18n/README.hr.md) · [Ελληνικά](docs/i18n/README.el.md) · [Dansk](docs/i18n/README.da.md) · [Svenska](docs/i18n/README.sv.md) · [Suomi](docs/i18n/README.fi.md) · [Eesti](docs/i18n/README.et.md) · [Latviešu](docs/i18n/README.lv.md) · [Lietuvių](docs/i18n/README.lt.md) · [Gaeilge](docs/i18n/README.ga.md) · [Malti](docs/i18n/README.mt.md) · [all translations](docs/i18n/README.md)
 
 ---
 
