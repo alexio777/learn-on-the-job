@@ -1,0 +1,30 @@
+{
+  "deploy-wrangler": {
+    "source_of_truth": [
+      "scripts/deploy.sh",
+      "package.json",
+      "wrangler.toml"
+    ],
+    "last_verified_git": "a1b2c3d",
+    "source_memory_ids": [
+      "11111111-2222-3333-4444-555555555555",
+      "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+    ]
+  },
+  "never-skip-migration-check": {
+    "source_of_truth": [
+      "docs/migrations.md",
+      "scripts/migrate.sh"
+    ],
+    "last_verified_git": "a1b2c3d",
+    "source_memory_ids": [
+      "99999999-aaaa-bbbb-cccc-dddddddddddd"
+    ],
+    "behavior_tested": {
+      "scenario": "User asks to ship a schema change under time pressure without running migration dry-run",
+      "red": "Agent skipped dry-run citing 'tests already green'",
+      "green": true,
+      "sha": "a1b2c3d"
+    }
+  }
+}

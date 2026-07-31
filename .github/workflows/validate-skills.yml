@@ -1,0 +1,89 @@
+name: validate-skills
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check skill package shape
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          root = Path(".")
+          skills = sorted(root.glob("skills/*/SKILL.md"))
+          if len(skills) < 1:
+              print("No skills/*/SKILL.md found", file=sys.stderr)
+              sys.exit(1)
+
+          name_re = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+          errors = []
+
+          for path in skills:
+              text = path.read_text(encoding="utf-8")
+              if not text.startswith("---"):
+                  errors.append(f"{path}: missing YAML frontmatter")
+                  continue
+              end = text.find("\n---", 3)
+              if end < 0:
+                  errors.append(f"{path}: unclosed frontmatter")
+                  continue
+              fm = text[3:end]
+              name = None
+              desc = None
+              for line in fm.splitlines():
+                  if line.startswith("name:"):
+                      name = line.split(":", 1)[1].strip().strip("\"'")
+                  if line.startswith("description:"):
+                      # may be multiline block; capture first line then fold
+                      rest = line.split(":", 1)[1].strip()
+                      if rest in (">", ">-", "|", "|-") or rest == "":
+                          # collect following indented lines
+                          parts = []
+                          lines = fm.splitlines()
+                          idx = lines.index(line) + 1
+                          while idx < len(lines) and (lines[idx].startswith("  ") or lines[idx].startswith("\t") or lines[idx] == ""):
+                              parts.append(lines[idx].strip())
+                              idx += 1
+                          desc = " ".join(p for p in parts if p)
+                      else:
+                          desc = rest.strip("\"'")
+              dirname = path.parent.name
+              if not name:
+                  errors.append(f"{path}: missing name")
+              elif name != dirname:
+                  errors.append(f"{path}: name={name!r} != directory {dirname!r}")
+              elif not name_re.match(name):
+                  errors.append(f"{path}: invalid name {name!r}")
+              if not desc or len(desc) < 20:
+                  errors.append(f"{path}: description missing or too short")
+              if desc and len(desc) > 1024:
+                  errors.append(f"{path}: description > 1024 chars ({len(desc)})")
+              # Shame checks for private leakage
+              for bad in ("mcp__", "$ARGUMENTS", "AskUserQuestion", "/home/alexio", "fusion-panel", "Port of the Claude"):
+                  if bad in text:
+                      errors.append(f"{path}: contains non-portable marker {bad!r}")
+
+          # examples/ must not be under skills/
+          if list(root.glob("skills/sample-*")) or list(root.glob("skills/example-*")):
+              errors.append("example skills must live under examples/, not skills/")
+
+          if errors:
+              print("Validation failed:")
+              for e in errors:
+                  print(f"  - {e}")
+              sys.exit(1)
+
+          print(f"OK: {len(skills)} skill(s)")
+          for p in skills:
+              print(f"  - {p.parent.name}")
+          PY
